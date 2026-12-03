@@ -446,7 +446,7 @@ function renderHead(){setTimeout(renderCast,0);
 function renderAnnex(){
  const box=$('annexbox');box.textContent='';const a=annexOf(S.place);if(!a)return;
  const h=document.createElement('h3');h.textContent='Dans '+S.place;box.appendChild(h);
- const need=S.spoke<1&&!($('inp').value||'').trim();
+ const need=false;
  a.list.forEach(x=>{const b=document.createElement('button');b.style.cssText='margin:0 5px 5px 0;font-size:12.5px';
   const here=x[0]===S.annex;b.textContent=here?'● '+x[0]:x[0]+' · '+annexMin(S.place,S.annex,x[0])+' min';b.title=x[1]+(here?'':' ('+annexMode(S.place)+')');
   b.disabled=here||need||!!S.busy;b.onclick=()=>goAnnex(x[0]);box.appendChild(b);});
@@ -514,12 +514,11 @@ function renderQuick(){
  });
 }
 let openQ=null;document.addEventListener('click',e=>{openQ=null;document.querySelectorAll('.qpanel').forEach(x=>x.hidden=true);});
-let INP_E=true;
 function renderSide(){
  renderQuick();renderHorse();renderJauges();renderMini();renderAnnex();
  $('bu1').disabled=!!S.busy||!S.hist.length;
- INP_E=!($('inp').value||'').trim();const need=S.spoke<1&&INP_E;
- $('gate').textContent=need?'Tu ne peux pas quitter ce lieu sans avoir échangé au moins un mot avec quelqu\'un ici (ou écris ce que Janna dit ou fait en partant).':'Choisis une destination. Le texte déjà tapé sert de contexte au départ.';
+ const need=false;
+ $('gate').textContent='Choisis une destination. Le texte déjà tapé sert de contexte au départ.';
  const box=$('dests');box.textContent='';
  (REACH[S.place]||[]).forEach(r=>{
   const to=r[0];const row=document.createElement('div');row.className='dest';
@@ -1433,7 +1432,7 @@ function annexText(){
 }
 async function goAnnex(to){
  document.body.classList.remove('showside');
- const a=annexOf(S.place);const typed=!!($('inp').value||'').trim();if(!a||S.busy||(S.spoke<1&&!typed)||to===S.annex)return;
+ const a=annexOf(S.place);if(!a||S.busy||to===S.annex)return;
  snap();const v=await takeInput();const m=annexMin(S.place,S.annex,to),from=S.annex;
  S.t+=m;S.annex=to;S.spoke=0;if(S.visio&&S.place!=='Villa Les Goélands')S.visio='';
  const info=from+' → '+to+' ('+m+' min '+annexMode(S.place)+').';S.log.push({cls:'sys',text:info});addMsg('sys',info);
@@ -1452,7 +1451,7 @@ async function sendMsg(o){
 }
 async function travel(to,mode,minutes){
  document.body.classList.remove('showside');
- const typed=!!($('inp').value||'').trim();if(S.busy||(S.spoke<1&&!typed))return;
+ if(S.busy)return;
  snap();const v=await takeInput();const from=S.place;const start=S.t,arr=S.t+minutes;
  const MODE={foot:'à pied',bike:'à vélo',car:'en voiture',train:'en train',plane:'en avion'}[mode]||'';
  const tk=PLACES[to]&&PLACES[to].k==='Tokyo';
@@ -1538,7 +1537,6 @@ $('mmimg').src=MAPIMG;
 $('mfull').onclick=()=>{const b=$('mapbox').classList.toggle('big');$('mfull').textContent=b?'Réduire':'Agrandir';};
 $('mbimg').src=MAPIMG;$('mmw').onclick=openMap;$('hmini').onclick=openMap;$('mclose').onclick=()=>$('mdlg').close();
 $('bgem').onclick=showGeminiSettings;$('bsav').onclick=()=>{secUnlock=false;showSavoir();};$('bperso').onclick=showPerso;$('bctx').onclick=showContext;$('blore').onclick=showLore;$('bopt').onclick=showOpt;$('bsaves').onclick=()=>showSaves();$('bfeat').onclick=showFeat;$('bstory').onclick=showStory;if(window.matchMedia&&matchMedia('(max-width:700px)').matches)$('inp').placeholder='Ce que dit ou fait Janna…';
-$('inp').addEventListener('input',()=>{const e=!$('inp').value.trim();try{if(S&&S.spoke<1&&e!==INP_E)renderSide();}catch(x){}});
 $('bside').onclick=()=>document.body.classList.add('showside');$('aclose').onclick=()=>document.body.classList.remove('showside');$('beq').onclick=showEquip;$('edlg').addEventListener('close',onEquipClose);$('eclose').onclick=()=>$('edlg').close();$('dclose').onclick=()=>$('dlg').close();
 $('bnew').onclick=()=>{if(S.busy)return;showReset();};
 $('bu1').onclick=()=>undo(1);
