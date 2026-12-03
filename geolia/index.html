@@ -506,12 +506,12 @@ function flyMin(a,b){const P=n=>MAPPTS.find(x=>x[0]===n);const p=P(a),q=P(b);if(
 async function travelFly(to,min){
  document.body.classList.remove('showside');
  if(S.busy||!S.dragon)return;
- snap();const from=S.place,fa=S.annex;
+ snap();const said=await takeInput();const from=S.place,fa=S.annex;
  if(ISLES.includes(to)&&!ISLES.includes(from))S.flyBack={place:from,annex:fa};
  S.t+=min;S.fat=Math.max(0,(S.fat||0)-0.5*min);S.place=to;S.annex=defAnnex(to);S.myriaAt='';S.prev=null;S.spoke=0;
  const info=from+' → '+to+' en vol, sous forme de dragon ('+fmtJ(min,24)+').';S.log.push({cls:'sys',text:info});addMsg('sys',info);
  S.journal.push(fmtDate(S.t)+' : '+to+' (en vol, forme de dragon).');renderAll();save();
- await gm('arrive','Janna vient de voler sous forme de dragon depuis '+from+' ; le vol a duré '+fmtJ(min,24)+'.');
+ await gm('arrive','Janna vient de voler sous forme de dragon depuis '+from+' ; le vol a duré '+fmtJ(min,24)+'.'+withSaid(said,'Avant de s\'envoler, en vol ou en se posant'));
 }
 function arShut(to){const a=(PLACES[to]||{}).k==='Arabor',b=pl().k==='Arabor';return a&&!b&&!S.pass;}
 function eqShort(){
@@ -626,7 +626,7 @@ function renderSide(){
  renderQuick();renderHorse();renderMini();renderAnnex();
  $('bu1').disabled=!!S.busy||!S.hist.length;
  const need=false;
- $('gate').textContent='Choisis une destination.';
+ $('gate').textContent='Choisis une destination. Le texte déjà tapé sert de contexte au départ.';
  const box=$('dests');box.textContent='';
  (REACH[S.place]||[]).forEach(r=>{
   const [to,f,h,b]=r;const row=document.createElement('div');row.className='dest';const shut=arShut(to);
@@ -1697,14 +1697,19 @@ function annexText(){
  const cur=a.list.find(x=>x[0]===S.annex);
  return '\nLIEU PRÉCIS : '+(S.annex||'—')+(cur?' — '+cur[1]:'')+'\nAutres lieux de '+S.place+' (temps à pied depuis ici) : '+a.list.filter(x=>x[0]!==S.annex).map(x=>x[0]+' ('+annexMin(S.place,S.annex,x[0])+' min)').join(', ');
 }
+async function takeInput(){let v=($('inp').value||'').trim();if(!v)return '';
+ $('inp').value='';const ent={cls:'me',text:v};S.log.push(ent);const nd=addMsg('me',v);S.spoke++;
+ if(!FOFF('vael')&&/&&[^&|]+?&&/.test(v)){S.busy=true;try{renderSide();}catch(e){}try{const vv=await vaelPrep(v);if(vv!==v){ent.text=vv;fillMsg(nd,'me',vv);v=vv;}}finally{S.busy=false;}}
+ return v;}
+const withSaid=(v,when)=>v?' '+when+', Janna fait ou dit : « '+vaelFmt(v,'prompt')+' ». Tiens-en compte dans ce qui se passe, sans lui prêter d\'autres actes ni paroles.':'';
 async function goAnnex(to){
  document.body.classList.remove('showside');
  const a=annexOf(S.place);if(!a||S.busy||to===S.annex)return;
- snap();const m=annexMin(S.place,S.annex,to),from=S.annex;
+ snap();const said=await takeInput();const m=annexMin(S.place,S.annex,to),from=S.annex;
  S.t+=m;S.fat=Math.max(0,(S.fat||0)-0.5*m);S.annex=to;S.spoke=0;
  const info=from+' → '+to+' ('+m+' min à pied).';S.log.push({cls:'sys',text:info});addMsg('sys',info);
  S.journal.push(fmtDate(S.t)+' : '+to+' ('+S.place+').');refresh();
- await gm('annexe','Janna se rend de « '+from+' » à « '+to+' » dans '+S.place+'.');
+ await gm('annexe','Janna se rend de « '+from+' » à « '+to+' » dans '+S.place+'.'+withSaid(said,'En partant ou en chemin'));
 }
 
 // ----- actions -----
@@ -1719,7 +1724,7 @@ async function sendMsg(o){
 async function travel(to,mode,minutes,dayH){
  document.body.classList.remove('showside');
  if(S.busy)return;
- snap();S.myriaAt='';if(!(ISLES.includes(S.place)&&ISLES.includes(to)))S.prev=null;const from=S.place;const start=S.t;const pn=plan(start,minutes,dayH);
+ snap();const said=await takeInput();S.myriaAt='';if(!(ISLES.includes(S.place)&&ISLES.includes(to)))S.prev=null;const from=S.place;const start=S.t;const pn=plan(start,minutes,dayH);
  const MODE={foot:'à pied',horse:'à cheval',boat:'en bateau'}[mode];
  const nights=pn.nights;
  const info=from+' → '+to+' '+MODE+' : départ le '+fmtDate(start)+', arrivée le '+fmtDate(pn.arr)+(nights?' ('+nights+' nuit'+(nights>1?'s':'')+' en route)':'')+'.';
@@ -1728,7 +1733,7 @@ async function travel(to,mode,minutes,dayH){
  S.t=pn.arr;S.place=to;S.annex=defAnnex(to);S.spoke=0;
  S.journal.push(fmtDate(S.t)+' : arrivée à '+to+' ('+MODE+').');
  refresh();
- await gm('arrive','Janna vient de voyager '+MODE+' depuis '+from+' ; départ à '+fmtDate(start)+', arrivée à '+fmtDate(pn.arr)+(nights?', après '+nights+' nuit(s) passée(s) en chemin (campement ou auberge)':'')+'.');
+ await gm('arrive','Janna vient de voyager '+MODE+' depuis '+from+' ; départ à '+fmtDate(start)+', arrivée à '+fmtDate(pn.arr)+(nights?', après '+nights+' nuit(s) passée(s) en chemin (campement ou auberge)':'')+'.'+withSaid(said,'En partant, pendant le trajet ou en arrivant'));
 }
 let WAIT_V='',WAIT_U='min';
 async function waitFor(x){
