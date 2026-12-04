@@ -381,25 +381,6 @@ function rewindTo(d,text){
  undo(S.hist.length-p);$('inp').value=text;return '';
 }
 function writtenText(t){t=String(t||'');if(!/^\s*\[[A-ZÉÈÊÎÂÀÇ'’ \-]+\]/.test(t))return t;const i=t.indexOf(' : ');return i<0?'':t.slice(i+3).trim();}
-/* ===== Presse-papier interne du jeu ===== */
-const CLIPK='gauthier-clip';
-function clipGet(){try{const l=JSON.parse(localStorage.getItem(CLIPK)||'[]');return Array.isArray(l)?l.filter(x=>typeof x==='string'):[];}catch(e){return [];}}
-function clipSet(l){try{localStorage.setItem(CLIPK,JSON.stringify(l));}catch(e){}}
-function clipAdd(t){t=String(t||'').trim();if(!t)return false;const l=clipGet();if(l.includes(t))return false;l.push(t);clipSet(l);return true;}
-function showClip(){
- const c=$('dlgc');c.textContent='';
- c.appendChild(mkE('h3','Presse-papier','margin-top:0;font-family:var(--serif)'));
- const L=clipGet();
- if(!L.length)c.appendChild(mkE('p','Le presse-papier est vide. Appuie longuement sur un de tes messages, puis « Ajouter au presse-papier ».','color:var(--muted)'));
- L.forEach(t=>{
-  const row=mkE('div','','border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0');
-  row.appendChild(mkE('div',t.length>200?t.slice(0,200)+'…':t,'white-space:pre-wrap;font-size:13px;margin-bottom:6px'));
-  row.appendChild(dlgBtn('Coller',()=>{$('dlg').close();insertTic(t);},true));
-  row.appendChild(dlgBtn('Supprimer',()=>{const l=clipGet(),i=l.indexOf(t);if(i>=0)l.splice(i,1);clipSet(l);showClip();}));
-  c.appendChild(row);});
- if(L.length){const vb=dlgBtn('Tout vider',()=>{if(vb.dataset.arm!=='1'){vb.dataset.arm='1';vb.textContent='Confirmer';setTimeout(()=>{vb.dataset.arm='';vb.textContent='Tout vider';},3500);return;}clipSet([]);showClip();});c.appendChild(vb);}
- if(!$('dlg').open)$('dlg').showModal();
-}
 function copyPop(d,text){
  text=vaelFmt(writtenText(text),'orig');
  try{getSelection().removeAllRanges()}catch(e){}
@@ -412,10 +393,7 @@ function copyPop(d,text){
  const bc=mk('Copier le texte'),br=mk('Revenir ici');
  bc.onclick=async()=>{if(!text){bc.textContent='Pas de texte écrit';setTimeout(close,1200);return;}try{await navigator.clipboard.writeText(text);}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e2){}ta.remove();}bc.textContent='Copié ✓';setTimeout(close,900);};
  br.onclick=()=>{const err=rewindTo(d,text);if(err){br.textContent=err;br.style.background='var(--panel)';br.style.color='var(--ink)';setTimeout(close,2500);}else close();};
- const bk=mk('Ajouter au presse-papier'),bp=mk('Coller du presse-papier ('+clipGet().length+')');
- bk.onclick=()=>{if(!text){bk.textContent='Pas de texte écrit';setTimeout(close,1200);return;}bk.textContent=clipAdd(text)?'Ajouté ✓':'Déjà dans le presse-papier';setTimeout(close,900);};
- bp.onclick=()=>{close();showClip();};
- box.append(bc,br,bk,bp);document.body.appendChild(box);setTimeout(()=>document.addEventListener('pointerdown',away,true),0);setTimeout(close,8000);
+ box.append(bc,br);document.body.appendChild(box);setTimeout(()=>document.addEventListener('pointerdown',away,true),0);setTimeout(close,8000);
 }
 function fillMsg(node,cls,text){node.textContent='';const add=(s,c)=>{if(!s)return;const e=document.createElement('span');if(c)e.className=c;e.textContent=s;node.appendChild(e);};
  text=String(text);
