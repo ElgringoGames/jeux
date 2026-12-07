@@ -294,7 +294,7 @@ RÈGLES ABSOLUES
 26. MARIA ET PABLO : ils ne sont là que pendant leurs heures de travail ; fais-les arriver et repartir en les ajoutant à persos avec le statut. Le fils de Maria se traite avec respect et pudeur, jamais comme un ressort comique. Ce sont des personnages d'arrière-plan : Janna échange peu avec eux.
 FORMAT DE SORTIE OBLIGATOIRE : ta réponse = le texte du récit, PUIS une dernière ligne seule, sans rien après :
 @@{"min":N,"reveals":[{"fact":"id","who":"Nom"}]}
-où N = minutes écoulées dans la scène (entier, de 1 à 90, valeur naturelle non ronde si possible), et reveals liste les faits secrets que Janna vient de révéler volontairement ou qu'un personnage vient d'apprendre dans cette réponse (identifiants : __IDS__ ; who : Janna, Mickael, Eliza, Dailee, Noah). Liste vide si rien.__JAU__ Fiches personnages : chaque fois qu'un personnage porte un nom dans ta réponse (nom propre prononcé, lu ou connu de Janna), ajoute "persos":[{"nom":"<nom prononcé>","statut":"maison","fait":"<ce que Janna apprend sur lui, en une phrase>"}] : le jeu en fait automatiquement une fiche. Nom écrit comme dans la liste PERSONNAGES CONNUS ou dans l'histoire ; statut = "maison" si le personnage est en ce moment dans la maison de Janna (pavillon de Youri et jardin compris), "absent" sinon : c'est ce que Cynthia détecte ; "en route" avec "dans":N (minutes) s'il vient d'annoncer qu'il arrive auprès de Janna ; fait = une courte phrase factuelle sur ce que Janna vient d'apprendre de lui (omets "fait" s'il n'y a rien de neuf). Fais aussi apparaître dans persos un personnage connu quand on apprend sur lui un fait nouveau et durable, et chaque fois qu'il entre dans la maison ou en sort (avec le nouveau statut). Un personnage sans nom n'a pas de fiche : n'en demande pas. Omets "persos" si rien.__HUM__ Ne mets rien d'autre après @@.`;
+où N = minutes écoulées dans la scène (entier, de 1 à 90, valeur naturelle non ronde si possible), et reveals liste les faits secrets que Janna vient de révéler volontairement ou qu'un personnage vient d'apprendre dans cette réponse (identifiants : __IDS__ ; who : Janna, Mickael, Eliza, Dailee, Noah). Liste vide si rien.__JAU__ Fiches personnages : chaque fois qu'un personnage porte un nom dans ta réponse (nom propre prononcé, lu ou connu de Janna), ajoute "persos":[{"nom":"<nom prononcé>","statut":"maison","fait":"<ce que Janna apprend sur lui, en une phrase>"}] : le jeu en fait automatiquement une fiche. Nom écrit comme dans la liste PERSONNAGES CONNUS ou dans l'histoire ; statut = "maison" si le personnage est en ce moment dans la maison de Janna (pavillon de Youri et jardin compris), "absent" sinon : c'est ce que Cynthia détecte ; "en route" avec "dans":N (minutes) s'il vient d'annoncer qu'il arrive auprès de Janna ; fait = une courte phrase factuelle sur ce que Janna vient d'apprendre de lui (omets "fait" s'il n'y a rien de neuf). Fais aussi apparaître dans persos un personnage connu quand on apprend sur lui un fait nouveau et durable, et chaque fois qu'il entre dans la maison ou en sort (avec le nouveau statut). Un personnage sans nom n'a pas de fiche : n'en demande pas. Omets "persos" si rien. Quand Janna fait donner ou retirer par Cynthia l'accès d'une pièce verrouillée à quelqu'un, ajoute "acces":[{"qui":"Nom","lieu":"pièce","ok":true}] (ok:false pour un retrait).__HUM__ Ne mets rien d'autre après @@.`;
 
 let S=null;
 const $=id=>document.getElementById(id);
@@ -369,12 +369,12 @@ function showStart(){
  const w=document.createElement('div');w.className='m';w.style.textAlign='center';w.appendChild(b);$('log').appendChild(w);
 }
 // ----- annuler -----
-function snap(eq){S.hist.push({fnote:JSON.parse(JSON.stringify(S.fnote||{})),jgW:JSON.parse(JSON.stringify(S.jgW||{})),visio:S.visio||'',jg:JSON.parse(JSON.stringify(S.jg||{})),equip:JSON.parse(JSON.stringify(eq||S.equip)),place:S.place,annex:S.annex,t:S.t,spoke:S.spoke,turns:S.turns,memo:S.memo,logLen:S.log.length,jLen:S.journal.length,facts:JSON.parse(JSON.stringify(S.facts)),hum:JSON.parse(JSON.stringify(S.hum||{})),chars:JSON.parse(JSON.stringify(S.chars||{})),started:S.started});if(S.hist.length>40)S.hist.shift();}
+function snap(eq){S.hist.push({acc:JSON.parse(JSON.stringify(S.acc||{})),fnote:JSON.parse(JSON.stringify(S.fnote||{})),jgW:JSON.parse(JSON.stringify(S.jgW||{})),visio:S.visio||'',jg:JSON.parse(JSON.stringify(S.jg||{})),equip:JSON.parse(JSON.stringify(eq||S.equip)),place:S.place,annex:S.annex,t:S.t,spoke:S.spoke,turns:S.turns,memo:S.memo,logLen:S.log.length,jLen:S.journal.length,facts:JSON.parse(JSON.stringify(S.facts)),hum:JSON.parse(JSON.stringify(S.hum||{})),chars:JSON.parse(JSON.stringify(S.chars||{})),started:S.started});if(S.hist.length>40)S.hist.shift();}
 function undo(n){
  if(S.busy||!S.hist.length)return;let h=null;
  for(let i=0;i<n&&S.hist.length;i++)h=S.hist.pop();
  if(!h)return;
- S.place=h.place;S.annex=h.annex===undefined?defAnnex(h.place):h.annex;S.t=h.t;S.spoke=h.spoke;S.turns=h.turns;S.memo=h.memo;if(h.equip)S.equip=h.equip;S.visio=h.visio||'';S.fnote=h.fnote||{};S.jgW=h.jgW||{};S.jg=h.jg||defJG();S.facts=h.facts;ensureFacts(S);S.chars=h.chars||{};S.hum=h.hum||{};S.started=h.started;
+ S.place=h.place;S.annex=h.annex===undefined?defAnnex(h.place):h.annex;S.t=h.t;S.spoke=h.spoke;S.turns=h.turns;S.memo=h.memo;if(h.equip)S.equip=h.equip;S.visio=h.visio||'';S.fnote=h.fnote||{};S.acc=h.acc||{};S.jgW=h.jgW||{};S.jg=h.jg||defJG();S.facts=h.facts;ensureFacts(S);S.chars=h.chars||{};S.hum=h.hum||{};S.started=h.started;
  S.log=S.log.slice(0,h.logLen);S.journal=S.journal.slice(0,h.jLen);
  renderAll();save();if(!S.log.length){S.started=false;showStart();}
 }
@@ -708,7 +708,7 @@ function showPerso(){
   const t2=document.createElement('div');t2.className='hint';t2.textContent='Appris dans le jeu';d.appendChild(t2);
   const l2=document.createElement('div');l2.style.cssText='white-space:pre-wrap;font-size:13px;line-height:1.5;padding:0 0 10px;user-select:text';
   const sec=[];if(S.facts)FACTS.forEach(f=>{const v=S.facts[f.id]&&S.facts[f.id][k];if(!v||(f.k&&f.k[k]===v))return;if(v==='y')sec.push('• Sait : '+f.t);else if(v==='p'){const n=S.fnote&&S.fnote[f.id]&&S.fnote[f.id][k];sec.push('• En partie : '+(n||f.t));}});
-  const nl=c.notes.map(n=>'• '+n.d+' : '+n.t);const all=sec.concat(nl);l2.textContent=all.length?all.join('\n'):'(rien de nouveau pour l\'instant)';d.appendChild(l2);
+  const ac=k==='Cynthia'?accLines().map(x=>'• Accès : '+x):[];const nl=c.notes.map(n=>'• '+n.d+' : '+n.t);const all=ac.concat(sec,nl);l2.textContent=all.length?all.join('\n'):'(rien de nouveau pour l\'instant)';d.appendChild(l2);
   dlgc.appendChild(d);});});
  if(!$('dlg').open)$('dlg').showModal();
 }
@@ -1089,7 +1089,7 @@ function histText(){
 }
 function buildPrompt(kind,extra){
  const p=pl();
- const ctx='LIEU ACTUEL : '+S.place+' ('+p.sub+(p.k?', '+p.k:'')+')\nFiche du lieu : '+p.text+'\nDATE ET HEURE (France) : '+fmtDate(S.t)+(inTokyo()?'':' ('+tod(S.t)+')')+', météo '+(inTokyo()?'à New York':'à Annecy')+' : '+weather(S.t)+(FOFF('visio')?'':'\nHEURE À NEW YORK : '+fmtDate(tokyoAbs(S.t))+(inTokyo()?' ('+tod(S.t)+')':'')+(inTokyo()?'':'\nEN APPEL : '+(S.visio?S.visio+' (au téléphone avec Janna)':'personne')))+annexText()+(FOFF('equip')?'':'\nTENUE ET OBJETS DE JANNA (sa tenue est visible de tous ceux qui la voient) :\n'+equipText())+((FOFF('equip')||kind==='ask'||!(S.eqPend&&S.eqPend.length))?'':'\nCHANGEMENT DE TENUE OU D\'OBJET À INTÉGRER (fait par Janna juste avant ce message, pas encore raconté) : '+S.eqPend.join(' ; ')+'. Montre-le en une courte phrase neutre puis la réaction naturelle de ceux qui le remarquent, en respectant leur savoir ; n\'ajoute aucun acte ni parole à la place de Janna.')+etaText()+(FOFF('att')?'':'\nJAUGES (0 à 5) : '+jgText())+(FOFF('dests')?'':'\nDestinations possibles depuis ici (durées) :\n'+destText());
+ const ctx='LIEU ACTUEL : '+S.place+' ('+p.sub+(p.k?', '+p.k:'')+')\nFiche du lieu : '+p.text+'\nDATE ET HEURE (France) : '+fmtDate(S.t)+(inTokyo()?'':' ('+tod(S.t)+')')+', météo '+(inTokyo()?'à New York':'à Annecy')+' : '+weather(S.t)+(FOFF('visio')?'':'\nHEURE À NEW YORK : '+fmtDate(tokyoAbs(S.t))+(inTokyo()?' ('+tod(S.t)+')':'')+(inTokyo()?'':'\nEN APPEL : '+(S.visio?S.visio+' (au téléphone avec Janna)':'personne')))+annexText()+(FOFF('equip')?'':'\nTENUE ET OBJETS DE JANNA (sa tenue est visible de tous ceux qui la voient) :\n'+equipText())+((FOFF('equip')||kind==='ask'||!(S.eqPend&&S.eqPend.length))?'':'\nCHANGEMENT DE TENUE OU D\'OBJET À INTÉGRER (fait par Janna juste avant ce message, pas encore raconté) : '+S.eqPend.join(' ; ')+'. Montre-le en une courte phrase neutre puis la réaction naturelle de ceux qui le remarquent, en respectant leur savoir ; n\'ajoute aucun acte ni parole à la place de Janna.')+(accLines().length?'\nACCÈS DONNÉS PAR JANNA (Cynthia les applique) : '+accLines().join(' ; '):'')+etaText()+(FOFF('att')?'':'\nJAUGES (0 à 5) : '+jgText())+(FOFF('dests')?'':'\nDestinations possibles depuis ici (durées) :\n'+destText());
  let task='';
  if(kind==='open')task='SCÈNE D\'OUVERTURE : Janna descend dans la cuisine ; Eliza prépare le petit déjeuner et se présente chaleureusement. Fais-la parler à Janna, sans parler à sa place.';
  else if(kind==='arrive')task='ARRIVÉE : '+extra+' Décris l\'arrivée à '+S.place+' : qui est là et ce qu\'ils font.';
@@ -1302,6 +1302,10 @@ function applyPersos(arr){
   let mm='';if(isNew)mm='Nouveau personnage : '+k+' (fiche dans Menu → Personnages).';else if(k!=='Janna'&&k!=='Cynthia'&&was!==c.st)mm='Cynthia : '+(c.st==='maison'?k+' est à la maison.':k+' a quitté la maison.');
   if(mm){S.journal.push(fmtDate(S.t)+' : '+mm);addMsg('sys',mm);S.log.push({cls:'sys',text:mm});}});
 }
+function applyAcc(arr){if(!Array.isArray(arr))return;S.acc=S.acc||{};arr.forEach(a=>{if(!a||typeof a!=='object')return;const q=canonChar(a.qui)||String(a.qui||'').trim().slice(0,40);const l=String(a.lieu||'').trim().slice(0,60);if(!q||!l)return;
+ const cur=S.acc[q]||[];const has=cur.some(x=>nrm(x)===nrm(l));const ok=!(a.ok===false||a.ok==='false');if(ok===has)return;S.acc[q]=ok?cur.concat([l]):cur.filter(x=>nrm(x)!==nrm(l));if(!S.acc[q].length)delete S.acc[q];
+ const mm='Cynthia : '+(ok?'accès « '+l+' » donné à '+q:'accès « '+l+' » retiré à '+q)+'.';S.journal.push(fmtDate(S.t)+' : '+mm);addMsg('sys',mm);S.log.push({cls:'sys',text:mm});});}
+function accLines(){return Object.entries(S.acc||{}).map(([q,l])=>q+' : '+l.join(', '));}
 function etaText(){const now=S.t;const l=Object.entries(S.chars||{}).filter(([k,c])=>c&&c.eta);l.forEach(([k,c])=>{if(now>c.eta+60)delete c.eta;});
  const r=l.filter(([k,c])=>c.eta).map(([k,c])=>k+' (arrive vers '+fmtH(mod(c.eta))+')');return r.length?'\nATTENDUS : '+r.join(', ')+' : quand l\'heure est passée, fais-le arriver de lui-même, même si Janna fait autre chose.':'';}
 function charsText(){
@@ -1367,7 +1371,7 @@ function applyJauges(o){if(FOFF('att')||!o||typeof o!=='object'||Array.isArray(o
   if(a!==ov[0]||!old)S.journal.push(fmtDate(S.t)+' : '+mm);addMsg('sys',mm);S.log.push({cls:'sys',text:mm});});}
 function applyMeta(meta){
  const m=Math.max(1,Math.min(90,Math.round(Number(meta.min)||6)));S.t+=m;
- applyPersos(meta.persos);applyHum(meta.humeurs);applyJauges(meta.jauges);setTimeout(renderCast,0);
+ applyPersos(meta.persos);applyAcc(meta.acces);applyHum(meta.humeurs);applyJauges(meta.jauges);setTimeout(renderCast,0);
  (meta.reveals||[]).forEach(r=>{if(!r||!S.facts[r.fact])return;const who=CAST.find(c=>c.toLowerCase()===String(r.who||'').toLowerCase());
   if(who&&(r.partiel===true||r.partiel==='true')){if(S.facts[r.fact][who]==='y')return;const ce=String(r.ce||'').trim().slice(0,160);S.fnote=S.fnote||{};S.fnote[r.fact]=S.fnote[r.fact]||{};const prev=S.fnote[r.fact][who];if(S.facts[r.fact][who]==='p'&&(!ce||ce===prev))return;S.facts[r.fact][who]='p';if(ce)S.fnote[r.fact][who]=ce;
    const msg='Savoir mis à jour : '+who+' en sait une partie'+(ce?' : « '+ce+' »':'')+'.';S.journal.push(fmtDate(S.t)+' : '+who+' apprend en partie'+(ce?' : « '+ce+' »':'')+'.');addMsg('sys',msg);S.log.push({cls:'sys',text:msg});return;}
