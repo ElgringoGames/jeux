@@ -1345,7 +1345,7 @@ async function gm(kind,extra,go){
   fillMsg(node,'gm',text);
   if(DEV&&(issues.length||fixed)){const w=document.createElement('div');w.style.cssText='margin-top:8px;font-size:12px;color:#b3412f;border-top:1px dashed var(--line);padding-top:6px';w.textContent=(fixed?'↻ Réponse réécrite après contrôle. ':'')+(issues.length?'⚠ '+issues.join(' • '):'✓ plus d\'alerte');node.appendChild(w);}
   S.log.push({cls:'gm',text});
-  applyMeta(meta);S.turns++;
+  applyMeta(meta,kind);S.turns++;
   if(S.turns%6===0)updMemo();
   return text;
  }catch(e){
@@ -1429,8 +1429,8 @@ function applyJauges(o){if(FOFF('att')||!o||typeof o!=='object'||Array.isArray(o
   if(old&&a===old[0]&&b===old[1])return;S.jg[k]=[a,b];
   const mm=old?k+' : '+(a!==old[0]?'soupçon '+old[0]+' → '+a:'')+(a!==old[0]&&b!==old[1]?', ':'')+(b!==old[1]?'affection '+old[1]+' → '+b:'')+'.':'Nouvelle jauge : '+k+' (soupçon '+a+', affection '+b+').';
   if(a!==ov[0]||!old)S.journal.push(fmtDate(S.t)+' : '+mm);addMsg('sys',mm);S.log.push({cls:'sys',text:mm});});}
-function applyMeta(meta){
- const m=Math.max(1,Math.min(90,Math.round(Number(meta.min)||6)));S.t+=m;
+function applyMeta(meta,kind){
+ if(kind!=='wait'){const m=Math.max(1,Math.min(90,Math.round(Number(meta.min)||6)));S.t+=m;}
  applyPersos(meta.persos);applyHum(meta.humeurs);applyJauges(meta.jauges);setTimeout(renderCast,0);
  (meta.reveals||[]).forEach(r=>{if(!r||!S.facts[r.fact])return;const rw=String(r.who||'').toLowerCase(),who=/jean-paul|lucia/.test(rw)?'Jean-Paul et Lucia':/martin|prof/.test(rw)?'M. Martin':CAST.find(c=>c.toLowerCase()===rw);
   if(who&&S.facts[r.fact][who]!=='y'){S.facts[r.fact][who]='y';const f=allFacts().find(x=>x.id===r.fact);const msg='Savoir mis à jour : '+who+' sait désormais « '+f.t+' ».';S.journal.push(fmtDate(S.t)+' : '+who+' apprend « '+f.t+' ».');addMsg('sys',msg);S.log.push({cls:'sys',text:msg});}});
