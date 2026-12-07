@@ -374,13 +374,50 @@ function undo(n){
  renderAll();save();if(!S.log.length){S.started=false;showStart();}
 }
 // ----- affichage -----
+/* ===== Retour en arrière sans historique : reconstitue l'état d'après le récit ===== */
+function durMin(x){let m=0,r;if((r=x.match(/(\d+) j/)))m+=+r[1]*1440;if((r=x.match(/(\d+) h(?: (\d+))?/)))m+=+r[1]*60+(r[2]?+r[2]:0);if((r=x.match(/(\d+) min/)))m+=+r[1];return m;}
+function revertSys(removed){
+ const J=[];let min=0;
+ for(let i=removed.length-1;i>=0;i--){const m=removed[i];if(!m||m.cls!=='sys')continue;const t=String(m.text||'');let r;
+  if((r=t.match(/^Savoir mis à jour : (.+?) sait désormais « (.+) »\.$/))){const f=allFacts().find(x=>x.t===r[2]);if(f&&S.facts[f.id])delete S.facts[f.id][r[1]];J.push(r[1]+' apprend « '+r[2]+' ».');continue;}
+  if((r=t.match(/^Nouvelle jauge : (.+?) \(soupçon (\d), affection (\d)\)\.$/))){if(S.jg)delete S.jg[r[1]];J.push(t);continue;}
+  if((r=t.match(/^Nouveau personnage : (.+?) \(fiche/))){if(S.chars)delete S.chars[r[1]];J.push(t);continue;}
+  if((r=t.match(/^(.+?) est décédé\(e\)/))){if(S.chars&&S.chars[r[1]])S.chars[r[1]].st='vivant';J.push(t);continue;}
+  if((r=t.match(/^Janna laisse passer (.+?) à /))){min+=durMin(r[1]);continue;}
+  if((r=t.match(/^(.+?) : (?:soupçon (\d) → (\d))?(?:, )?(?:affection (\d) → (\d))?\.$/))&&(r[2]!==undefined||r[4]!==undefined)){
+   const k=r[1];if(S.jg&&S.jg[k]){if(r[2]!==undefined)S.jg[k][0]=+r[2];if(r[4]!==undefined)S.jg[k][1]=+r[4];}J.push(t);continue;}
+ }
+ return {J,min};}
+async function rebuildMemo(){
+ const sm=await getSample();if(!sm)return;
+ try{
+  const txt=S.log.filter(m=>m.cls==='me'||m.cls==='gm').slice(-40).map(m=>(m.cls==='me'?'JANNA (joueur) : ':'MJ : ')+String(m.text).slice(0,700)).join('\n\n');
+  const p='Tu tiens la mémoire d\'un jeu de rôle (Janna chez les Gauthier, à Deauville). Voici les derniers échanges :\n'+txt+'\n\nÉcris le résumé COMPLET en 220 mots maximum, au passé, en français : lieux visités, personnages rencontrés avec ce qu\'ils ont appris, dit, remarqué ou promis, indices que Janna a laissé voir, décisions de Janna, fils en suspens. Texte seul, sans titre.';
+  const r=await sm(p,{cache:false,modelTier:'quick'});
+  if(r&&r.text){S.memo=r.text.trim().slice(0,1800);save();}
+ }catch(e){}
+}
+function rewindNoHist(idx){
+ const removed=S.log.slice(idx);
+ const rv=revertSys(removed);
+ let nGm=0,nMe=0;removed.forEach(m=>{if(m.cls==='gm')nGm++;else if(m.cls==='me')nMe++;});
+ S.log=S.log.slice(0,idx);
+ rv.J.forEach(nd=>{for(let i=S.journal.length-1;i>=0;i--){if(S.journal[i].endsWith(nd)){S.journal.splice(i,1);break;}}});
+ S.t-=rv.min+nGm*3;
+ S.turns=Math.max(0,(S.turns||0)-nGm);S.spoke=Math.max(0,(S.spoke||0)-nMe);
+ S.hist=[];S.eqPend=[];S.eqBase=null;S.memo='';
+ renderAll();save();
+ addMsg('sys','Retour en arrière sans historique : secrets, jauges et personnages reconstitués d\'après le récit. Vérifie la date et l\'heure (appui long sur la date) ; le résumé de l\'histoire est en cours de reconstruction.');
+ rebuildMemo();
+}
+function snapIdx(d){const all=[...document.querySelectorAll('#log .m.me')],k=all.indexOf(d);if(k<0)return -1;let c=-1,idx=-1;S.log.forEach((m,n)=>{if(m.cls==='me'){c++;if(c===k)idx=n;}});return idx;}
 function rewindTo(d,text){
  if(S.busy)return 'Patiente : le MJ est en train de répondre.';
  const all=[...document.querySelectorAll('#log .m.me')],k=all.indexOf(d);if(k<0)return 'Message introuvable.';
  let c=-1,idx=-1;S.log.forEach((m,n)=>{if(m.cls==='me'){c++;if(c===k)idx=n;}});
  if(idx<0)return 'Message introuvable.';
  let p=-1;S.hist.forEach((h,n)=>{if(h.logLen===idx)p=n;});
- if(p<0)return 'Trop ancien : ce point n\'est plus mémorisé (les 100 dernières actions seulement).';
+ if(p<0){rewindNoHist(idx);$('inp').value=text;return '';}
  undo(S.hist.length-p);$('inp').value=text;return '';
 }
 function writtenText(t){t=String(t||'');if(!/^\s*\[[A-ZÉÈÊÎÂÀÇ'’ \-]+\]/.test(t))return t;const i=t.indexOf(' : ');return i<0?'':t.slice(i+3).trim();}
@@ -412,7 +449,7 @@ function copyPop(d,text){
  const mk=t=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--panel);color:var(--ink);font:inherit;box-shadow:0 2px 8px rgba(0,0,0,.25)';return b;};
  const close=()=>{box.remove();document.removeEventListener('pointerdown',away,true);};
  const away=e=>{if(!box.contains(e.target))close();};
- const bc=mk('Copier le texte'),br=mk('Revenir ici');
+ const bc=mk('Copier le texte'),br=mk(S.hist.some(h=>h.logLen===snapIdx(d))?'Revenir ici':'Revenir ici (sans historique)');
  bc.onclick=async()=>{if(!text){bc.textContent='Pas de texte écrit';setTimeout(close,1200);return;}try{await navigator.clipboard.writeText(text);}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e2){}ta.remove();}bc.textContent='Copié ✓';setTimeout(close,900);};
  br.onclick=()=>{const err=rewindTo(d,text);if(err){br.textContent=err;br.style.background='var(--panel)';br.style.color='var(--ink)';setTimeout(close,2500);}else close();};
  const bk=mk('Ajouter au presse-papier'),bp=mk('Coller du presse-papier ('+clipGet().length+')');
@@ -1550,6 +1587,48 @@ function svParse(txt){let o;
  if(!o||typeof o!=='object'||typeof o.place!=='string'||!Array.isArray(o.log)||typeof o.t!=='number')return {err:'Ce texte ne ressemble pas à une partie de ce jeu.'};
  try{o=fixup(o);}catch(e){return {err:'La partie contient des données incorrectes.'};}
  o.busy=false;return {st:o};}
+function svApplyPatch(txt){
+ let p;try{p=JSON.parse(String(txt||'').trim().replace(/^```[a-z]*\s*/i,'').replace(/\s*```$/,''));}catch(e){return {err:'Le texte est illisible ou incomplet.'};}
+ const ops=Array.isArray(p)?p:(p&&Array.isArray(p.ops)?p.ops:null);
+ if(!ops||!ops.length)return {err:'Ce texte ne contient pas de correctif.'};
+ const ROOT=['place','annex','t','spoke','log','journal','facts','custom','locks','visio','jg','equip','chars','eqPend','hum','memo','turns','fr','started'];
+ const BAD=['__proto__','constructor','prototype'];
+ let o;try{o=JSON.parse(JSON.stringify(Object.assign({},S,{busy:false,hist:[]})));}catch(e){return {err:'Impossible de copier la partie en cours.'};}
+ const done=[];
+ for(const op of ops){
+  if(!op||typeof op!=='object')return {err:'Une opération du correctif est invalide.'};
+  if(op.op==='cutLogBefore'){
+   const st=String(op.startsWith||'');if(!st)return {err:'Opération « cutLogBefore » sans texte.'};
+   let k=-1;for(let i=o.log.length-1;i>=0;i--){if(o.log[i]&&o.log[i].cls==='me'&&String(o.log[i].text).startsWith(st)){k=i;break;}}
+   if(k<0)return {err:'Message introuvable dans le récit : « '+st.slice(0,40)+' »'};
+   done.push((o.log.length-k)+' éléments du récit supprimés');o.log=o.log.slice(0,k);
+  }else if(op.op==='journalKeep'){
+   const n=Math.floor(Number(op.n));if(!(n>=0))return {err:'Opération « journalKeep » invalide.'};
+   done.push('journal ramené à '+Math.min(n,o.journal.length)+' lignes');o.journal=o.journal.slice(0,n);
+  }else if(op.op==='set'||op.op==='delete'){
+   const path=Array.isArray(op.path)?op.path.map(String):null;
+   if(!path||!path.length||!ROOT.includes(path[0])||path.some(x=>BAD.includes(x)))return {err:'Chemin non autorisé : '+JSON.stringify(op.path)};
+   if(op.op==='set'&&op.value===undefined)return {err:'Valeur manquante pour '+path.join(' › ')};
+   let c=o,ok=true;
+   for(let i=0;i<path.length-1;i++){const v=c[path[i]];if(v===undefined||v===null||typeof v!=='object'){if(op.op==='delete'){ok=false;break;}c[path[i]]={};}c=c[path[i]];}
+   if(ok){const last=path[path.length-1];if(op.op==='set')c[last]=op.value;else delete c[last];}
+   done.push((op.op==='set'?'modifié : ':'supprimé : ')+path.join(' › '));
+  }else return {err:'Opération inconnue : '+String(op.op).slice(0,30)};
+ }
+ try{o=fixup(o);}catch(e){return {err:'Après correctif, la partie contient des données incorrectes.'};}
+ o.busy=false;o.hist=[];return {st:o,done};}
+function showPatch(){
+ const c=$('dlgc');c.textContent='';
+ c.appendChild(mkE('h3','Appliquer un correctif','margin-top:0;font-family:var(--serif)'));
+ c.appendChild(mkE('p','Colle ici un correctif qu\'on t\'a donné pour modifier la partie en cours (couper le récit, régler une jauge, un secret, la date…). La partie actuelle est d\'abord enregistrée dans la liste sous le nom « Avant correctif ». L\'historique d\'annulation est vidé.','color:var(--muted);font-size:13px'));
+ const ta=mkE('textarea','','width:100%;box-sizing:border-box;height:32vh;max-height:none;font:11px/1.3 monospace');ta.placeholder='Colle le correctif ici…';
+ const msg=mkE('div','','font-size:13px;min-height:18px;margin:6px 0;color:#b3412f');
+ const go=async()=>{const r=svApplyPatch(ta.value);if(r.err){msg.style.color='#b3412f';msg.textContent=r.err;return;}
+  await svSave('Avant correctif '+fmtTs(Date.now()));
+  S=r.st;renderAll();showStart();save();
+  msg.style.color='#2e7d32';msg.textContent='Correctif appliqué ✓ '+r.done.join(' · ');};
+ c.append(ta,msg,dlgBtn('Appliquer',go,true),dlgBtn('Retour',()=>showSaves()));
+ if(!$('dlg').open)$('dlg').showModal();}
 function showExport(js,title){
  const c=$('dlgc');c.textContent='';
  c.appendChild(mkE('h3',title,'margin-top:0;font-family:var(--serif)'));
@@ -1582,6 +1661,7 @@ async function showSaves(saved){const c=$('dlgc');c.textContent='';c.appendChild
   xb.appendChild(mkE('div','Exporter / importer','font-weight:600;margin-bottom:4px'));
   xb.appendChild(dlgBtn('Exporter la partie en cours',()=>showExport(JSON.stringify(Object.assign({},S,{busy:false,hist:[]})),'Exporter la partie en cours')));
   xb.appendChild(dlgBtn('Importer une partie',showImport));
+  xb.appendChild(dlgBtn('Appliquer un correctif',showPatch));
   if(saved==='imported')xb.appendChild(mkE('div','Partie importée ✓ : elle est dans la liste ci-dessous.','color:#2e7d32;font-size:13px'));
   c.appendChild(xb);}
 
