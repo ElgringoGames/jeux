@@ -365,12 +365,12 @@ function showStart(){
  const w=document.createElement('div');w.className='m';w.style.textAlign='center';w.appendChild(b);$('log').appendChild(w);
 }
 // ----- annuler -----
-function snap(eq){S.hist.push({fr:S.fr,visio:S.visio||'',jg:JSON.parse(JSON.stringify(S.jg||{})),equip:JSON.parse(JSON.stringify(eq||S.equip)),place:S.place,annex:S.annex,t:S.t,spoke:S.spoke,turns:S.turns,memo:S.memo,logLen:S.log.length,jLen:S.journal.length,facts:JSON.parse(JSON.stringify(S.facts)),hum:JSON.parse(JSON.stringify(S.hum||{})),chars:JSON.parse(JSON.stringify(S.chars||{})),started:S.started});if(S.hist.length>100)S.hist.shift();}
+function snap(eq){S.hist.push({fr:S.fr,visio:S.visio||'',jg:JSON.parse(JSON.stringify(S.jg||{})),equip:JSON.parse(JSON.stringify(eq||S.equip)),place:S.place,annex:S.annex,t:S.t,spoke:S.spoke,turns:S.turns,memo:S.memo,vu:(S.vu||[]).slice(),logLen:S.log.length,jLen:S.journal.length,facts:JSON.parse(JSON.stringify(S.facts)),hum:JSON.parse(JSON.stringify(S.hum||{})),chars:JSON.parse(JSON.stringify(S.chars||{})),started:S.started});if(S.hist.length>100)S.hist.shift();}
 function undo(n){
  if(S.busy||!S.hist.length)return;let h=null;
  for(let i=0;i<n&&S.hist.length;i++)h=S.hist.pop();
  if(!h)return;
- S.place=h.place;S.annex=h.annex===undefined?defAnnex(h.place):h.annex;S.t=h.t;S.spoke=h.spoke;S.turns=h.turns;S.memo=h.memo;if(h.equip)S.equip=h.equip;S.visio=h.visio||'';if(h.fr!==undefined)S.fr=h.fr;S.jg=h.jg||defJG();S.facts=h.facts;ensureFacts(S);S.chars=h.chars||{};S.hum=h.hum||{};S.started=h.started;
+ S.place=h.place;S.annex=h.annex===undefined?defAnnex(h.place):h.annex;S.t=h.t;S.spoke=h.spoke;S.turns=h.turns;S.memo=h.memo;S.vu=h.vu||S.vu||[];if(h.equip)S.equip=h.equip;S.visio=h.visio||'';if(h.fr!==undefined)S.fr=h.fr;S.jg=h.jg||defJG();S.facts=h.facts;ensureFacts(S);S.chars=h.chars||{};S.hum=h.hum||{};S.started=h.started;
  S.log=S.log.slice(0,h.logLen);S.journal=S.journal.slice(0,h.jLen);
  renderAll();save();if(!S.log.length){S.started=false;showStart();}
 }
@@ -779,6 +779,9 @@ function showPerso(){
   const t2=document.createElement('div');t2.className='hint';t2.textContent='Appris dans le jeu';d.appendChild(t2);
   const l2=document.createElement('div');l2.style.cssText='white-space:pre-wrap;font-size:13px;line-height:1.5;padding:0 0 10px;user-select:text';
   l2.textContent=c.notes.length?c.notes.map(n=>'• '+n.d+' : '+n.t).join('\n'):'(rien de nouveau pour l\'instant)';d.appendChild(l2);
+  if(k==='Janna'){const t3=document.createElement('div');t3.className='hint';t3.textContent='Ce que les Gauthier ont remarqué (mis à jour toutes les 6 réponses ; ✕ pour retirer une ligne)';d.appendChild(t3);
+   const vu=S.vu||[];if(!vu.length){const e=document.createElement('div');e.style.cssText='font-size:13px;padding:0 0 10px';e.textContent='(rien pour l\'instant)';d.appendChild(e);}
+   vu.forEach((x,i)=>{const r=document.createElement('div');r.style.cssText='font-size:13px;line-height:1.5;padding:0 0 4px;user-select:text';const b=document.createElement('button');b.textContent='✕';b.title='Retirer';b.style.cssText='font-size:11px;padding:0 5px;margin-right:6px';b.onclick=()=>{S.vu.splice(i,1);save();showPerso();};r.appendChild(b);r.appendChild(document.createTextNode(x));d.appendChild(r);});}
   dlgc.appendChild(d);});});
  if(!$('dlg').open)$('dlg').showModal();
 }
@@ -1168,7 +1171,7 @@ function buildPrompt(kind,extra){
  else if(kind==='wait')task='LE TEMPS PASSE : '+extra+' Décris brièvement ce qui change autour de Janna, puis redonne-lui la main.';
  else if(kind==='ask')task='QUESTION HORS JEU DU DÉVELOPPEUR (elle ne fait pas partie de l\'histoire et ne change rien à la partie) : '+extra+'\nRéponds directement, honnêtement et clairement, en t\'appuyant sur tout ce que tu sais (histoire, secrets, règles, fiches, mémoire, journal). Si la réponse n\'est écrite nulle part, dis-le. Aucun récit, aucune ligne @@.';
  else task='MESSAGE DU JOUEUR (Janna) : '+extra;
- return rulesText(kind,extra)+'\n\n=== HISTOIRE ET CADRE ===\n'+loreText()+'\n\n=== QUI SAIT QUOI (état actuel, fait foi'+(OPT.compact?' ; format : id (secret) | sait : … | en partie : … ; tous les autres ignorent':'')+') ===\n'+savoirText()+'\n\n=== FICHES DES PERSONNAGES ===\n'+charSheets(kind,extra)+(FOFF('known')?'':'\n\n=== PERSONNAGES CONNUS (fiches du jeu ; statut et faits appris) ===\n'+charsText())+'\n\n=== SITUATION ===\n'+ctx+'\n\n=== MÉMOIRE DE L\'HISTOIRE JUSQU\'ICI (résumé) ===\n'+(S.memo||'(début de partie)')+'\n\n=== JOURNAL ===\n'+S.journal.slice(-12).join('\n')+'\n\n=== HISTORIQUE RÉCENT ===\n'+histText()+'\n\n=== À FAIRE MAINTENANT ===\n'+task+(kind==='ask'?'\nRappel : réponse directe hors récit, sans ligne @@.':'\nRappel : récit puis dernière ligne @@{...}.');
+ return rulesText(kind,extra)+'\n\n=== HISTOIRE ET CADRE ===\n'+loreText()+'\n\n=== QUI SAIT QUOI (état actuel, fait foi'+(OPT.compact?' ; format : id (secret) | sait : … | en partie : … ; tous les autres ignorent':'')+') ===\n'+savoirText()+'\n\n=== FICHES DES PERSONNAGES ===\n'+charSheets(kind,extra)+(FOFF('known')?'':'\n\n=== PERSONNAGES CONNUS (fiches du jeu ; statut et faits appris) ===\n'+charsText())+'\n\n=== SITUATION ===\n'+ctx+'\n\n=== MÉMOIRE DE L\'HISTOIRE JUSQU\'ICI (résumé) ===\n'+(S.memo||'(début de partie)')+((S.vu&&S.vu.length)?'\n\n=== CE QUE LES GAUTHIER ONT VU DE JANNA (acquis, témoins entre parenthèses) ===\n'+S.vu.map(x=>'- '+x).join('\n'):'')+'\n\n=== JOURNAL ===\n'+S.journal.slice(-12).join('\n')+'\n\n=== HISTORIQUE RÉCENT ===\n'+histText()+'\n\n=== À FAIRE MAINTENANT ===\n'+task+(kind==='ask'?'\nRappel : réponse directe hors récit, sans ligne @@.':'\nRappel : récit puis dernière ligne @@{...}.');
 }
 function jsonAt(str){const st=str.indexOf('{');if(st<0)return null;let d=0,inS=false,esc=false;for(let k=st;k<str.length;k++){const c=str[k];if(inS){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inS=false;continue;}if(c==='"')inS=true;else if(c==='{')d++;else if(c==='}'){d--;if(d===0){try{return JSON.parse(str.slice(st,k+1));}catch(e){return null;}}}}return null;}
 function parseOut(raw){
@@ -1445,6 +1448,16 @@ async function updMemo(){
   const r=await sm(p,{cache:false,modelTier:'quick'});
   if(r&&r.text&&S.turns>=at){S.memo=r.text.trim().slice(0,1800);save();}
  }catch(e){}
+ updVu(sm,at);
+}
+// Ce que les Gauthier ont constaté de Janna : liste durable, tenue à jour avec le résumé.
+async function updVu(sm,at){
+ try{
+  const cur=(S.vu||[]).join('\n')||'(vide)';
+  const p='Tu tiens la mémoire d\'un jeu de rôle (Janna chez les Gauthier, à Deauville). Liste actuelle de ce que les Gauthier (Jean-Paul, Lucia, Luke, Marcus, Gyuli) et M. Martin ont eux-mêmes vu ou entendu de Janna :\n'+cur+'\n\nDerniers échanges :\n'+histText()+'\n\nRéécris la liste COMPLÈTE : garde les lignes actuelles et ajoute ce qu\'ils viennent de constater de marquant sur Janna (capacité, talent, trait de caractère, savoir inattendu). Une ligne courte par élément, au présent, suivie des témoins entre parenthèses, par exemple : Lit le latin en lecture rapide (Jean-Paul, Lucia, Marcus). Seulement ce qu\'ils ont constaté de leurs yeux, jamais ce qu\'ils ignorent. Fusionne les doublons ; 15 lignes au maximum. Texte seul, une ligne par élément, sans puce ni titre ; écris (vide) s\'il n\'y a rien.';
+  const r=await sm(p,{cache:false,modelTier:'quick'});
+  if(r&&r.text&&S.turns>=at){const l=r.text.split('\n').map(x=>x.replace(/^\s*[-•*\d.)]+\s*/,'').trim()).filter(x=>x&&!/^\(?vide\)?$/i.test(x)).slice(0,15).map(x=>x.slice(0,200));S.vu=l;save();}
+ }catch(e){}
 }
 
 // ----- lieux annexes -----
@@ -1596,7 +1609,7 @@ function svApplyPatch(txt){
  let p;try{p=JSON.parse(String(txt||'').trim().replace(/^```[a-z]*\s*/i,'').replace(/\s*```$/,''));}catch(e){return {err:'Le texte est illisible ou incomplet.'};}
  const ops=Array.isArray(p)?p:(p&&Array.isArray(p.ops)?p.ops:null);
  if(!ops||!ops.length)return {err:'Ce texte ne contient pas de correctif.'};
- const ROOT=['place','annex','t','spoke','log','journal','facts','custom','locks','visio','jg','equip','chars','eqPend','hum','memo','turns','fr','started'];
+ const ROOT=['place','annex','t','spoke','log','journal','facts','custom','locks','visio','jg','equip','chars','eqPend','hum','memo','vu','turns','fr','started'];
  const BAD=['__proto__','constructor','prototype'];
  let o;try{o=JSON.parse(JSON.stringify(Object.assign({},S,{busy:false,hist:[]})));}catch(e){return {err:'Impossible de copier la partie en cours.'};}
  const done=[];
