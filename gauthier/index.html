@@ -409,10 +409,10 @@ function rewindNoHist(idx){
  addMsg('sys','Retour en arrière sans historique : secrets, jauges et personnages reconstitués d\'après le récit. Vérifie la date et l\'heure (appui long sur la date) ; le résumé de l\'histoire est en cours de reconstruction.');
  rebuildMemo();
 }
-function snapIdx(d){const all=[...document.querySelectorAll('#log .m.me')],k=all.indexOf(d);if(k<0)return -1;let c=-1,idx=-1;S.log.forEach((m,n)=>{if(m.cls==='me'){c++;if(c===k)idx=n;}});return idx;}
+function snapIdx(d){const all=[...document.querySelectorAll('#log .m.me')];let k=all.indexOf(d);if(k<0)return -1;k+=LOGOFF;let c=-1,idx=-1;S.log.forEach((m,n)=>{if(m.cls==='me'){c++;if(c===k)idx=n;}});return idx;}
 function rewindTo(d,text){
  if(S.busy)return 'Patiente : le MJ est en train de répondre.';
- const all=[...document.querySelectorAll('#log .m.me')],k=all.indexOf(d);if(k<0)return 'Message introuvable.';
+ const all=[...document.querySelectorAll('#log .m.me')];let k=all.indexOf(d);if(k<0)return 'Message introuvable.';k+=LOGOFF;
  let c=-1,idx=-1;S.log.forEach((m,n)=>{if(m.cls==='me'){c++;if(c===k)idx=n;}});
  if(idx<0)return 'Message introuvable.';
  let p=-1;S.hist.forEach((h,n)=>{if(h.logLen===idx)p=n;});
@@ -461,15 +461,22 @@ function fillMsg(node,cls,text){node.textContent='';const add=(s,c)=>{if(!s)retu
  if(cls==='me'){let last=0,m;const re=/\*\*([^*]+?)\*\*|\*([^*\n]+?)\*|&&([^&]+?)&&/g;while((m=re.exec(text))){add(text.slice(last,m.index));if(m[1]!==undefined){if(!OPT.hideIx)add(m[1],'cm ix');}else if(m[3]!==undefined){const kk=m[3].indexOf('|');if(kk>=0){add(m[3].slice(0,kk),'cm vl');add(' ('+m[3].slice(kk+1)+')','cm vf');}else add(m[3],'cm vl');}else add(m[2],'cm');last=re.lastIndex;}add(text.slice(last));}
  else if(cls==='gm'){let last=0,m;const re=/«[^»\n]*(?:»|$)|^[—–-] ?.*$/gm;while((m=re.exec(text))){if(!m[0]){re.lastIndex++;continue;}add(text.slice(last,m.index),'nar');add(m[0]);last=re.lastIndex;}add(text.slice(last),'nar');}
  else node.textContent=text;}
-function addMsg(cls,text){const d=document.createElement('div');d.className='m '+cls;fillMsg(d,cls,text);
+function addMsg(cls,text,frag){const d=document.createElement('div');d.className='m '+cls;fillMsg(d,cls,text);
  if(cls==='me'){let t=null;const stop=()=>{clearTimeout(t);t=null;};
   let sx=0,sy=0;d.addEventListener('pointerdown',e=>{if(e.button>0)return;sx=e.clientX;sy=e.clientY;stop();t=setTimeout(()=>{t=null;try{getSelection().removeAllRanges()}catch(e){}copyPop(d,text);},500);});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>d.addEventListener(ev,stop));
   d.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-sx)>12||Math.abs(e.clientY-sy)>12)stop();});
   d.addEventListener('contextmenu',e=>{e.preventDefault();copyPop(d,text);});}
+ if(frag){frag.appendChild(d);return d;}
  $('log').appendChild(d);keepCont();$('log').scrollTop=1e9;return d;}
 function keepCont(){const c=CONT;if(!c)return;const g=$('log').querySelectorAll(':scope>.m.gm');const last=g[g.length-1];if(last)last.after(c);else $('log').appendChild(c);}
-function renderLog(){$('log').textContent='';S.log.forEach(m=>addMsg(m.cls,m.text));keepCont();}
+// Affichage allégé : seuls les derniers messages sont dessinés (la partie, elle, reste entière).
+const LOGWIN=150;let LOGSHOW=LOGWIN,LOGOFF=0;
+function renderLog(keep){const L=$('log'),st=Math.max(0,S.log.length-LOGSHOW),f=document.createDocumentFragment();
+ LOGOFF=0;for(let i=0;i<st;i++)if(S.log[i].cls==='me')LOGOFF++;
+ if(st>0){const w=document.createElement('div');w.className='m';w.style.textAlign='center';const b=document.createElement('button');b.textContent='Afficher les messages précédents ('+st+' masqués)';b.onclick=()=>{const h=L.scrollHeight-L.scrollTop;LOGSHOW+=LOGWIN*2;renderLog(true);L.scrollTop=L.scrollHeight-h;};w.appendChild(b);f.appendChild(w);}
+ for(let i=st;i<S.log.length;i++)addMsg(S.log[i].cls,S.log[i].text,f);
+ L.textContent='';L.appendChild(f);keepCont();if(!keep)L.scrollTop=1e9;}
 function pl(){return PLACES[S.place]||{sub:'',k:null,text:''};}
 const JLAB=[['aucun','vague impression','s\'interroge','pose des questions précises','vérifie, observe, recoupe','la confronte, veut la vérité'],['froideur','politesse','sympathie','tendresse','complicité','lien très fort']];
 function jgList(){return Object.keys(S.jg||{});}
