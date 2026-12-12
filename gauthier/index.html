@@ -817,6 +817,22 @@ function showStory(){
  setTimeout(()=>{body.scrollTop=body.scrollHeight;},30);
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function selonTable(x){
+ const sait=(c,...ids)=>ids.some(id=>promptFacts().some(f=>f.id===id)&&S.facts[id][c]==='y');
+ const P='Jean-Paul et Lucia',med=sait(P,'medecin'),arts=['karate','sabre','sensei','reflexes'];
+ const rien=[['de ses études',sait(P,'etudes','medecin')],['de son métier',sait(P,'medecin','oncologue')],['de ses arts martiaux',sait(P,'karate','sabre','sensei')],['de la fortune de Corinne',sait(P,'corinne_heritage','heritiere')],['du remariage de Corinne avec Yagyū Toshinobu',sait(P,'corinne_yagyu')]].filter(r=>!r[1]).map(r=>r[0]);
+ x=x.replace(/Ils ne savent rien de ses études, de son métier,[^\n]*?Toshinobu\./,rien.length?'Ils ne savent rien '+rien.join(', ')+'.':'');
+ if(med)x=x.replace(/Au départ, pour les Gauthier, elle est charmante[^.]*\./,'')
+  .replace(/Au départ, il est persuadé[^.]*\./,'')
+  .replace(/, sans se douter qu'elle fait déjà partie de l'élite/,'')
+  .replace(/ Ce n'est pas une femme méchante[\s\S]*?voire gênée\./,'')
+  .replace(/, mais pour lui donner des bases qu'elle croit manquantes[^.]*\./,'.');
+ if(sait(P,'sabbatique_raison'))x=x.replace(/Pour lui, une année sabbatique, c'est une année à ne rien faire\./,'');
+ if(sait('Luke',...arts))x=x.replace(/ mais un peu fragile et maladroite, qu'il peut impressionner/,'');
+ if(sait('M. Martin','etudes','medecin'))x=x.replace(/, ne sait presque rien de ses diplômes : il la prend pour une élève étrangère qui a besoin d'aide/,'');
+ if(promptFacts().some(f=>CAST.some(c=>c!=='Janna'&&S.facts[f.id][c]==='y')))x=x.replace(/Personne chez les Gauthier ne connaît ses secrets\./,'').replace(/ \(inconnu des Gauthier\)/,'');
+ return x;
+}
 function savoirText(){
  return promptFacts().map(f=>{const y=CAST.filter(c=>S.facts[f.id][c]==='y'),p=CAST.filter(c=>S.facts[f.id][c]==='p');
   if(OPT.compact)return '- '+f.id+' ('+f.t+') | sait : '+(y.join(', ')||'personne')+(p.length?' | en partie : '+p.join(', '):'');
@@ -1187,7 +1203,7 @@ function buildPrompt(kind,extra){
  else if(kind==='wait')task='LE TEMPS PASSE : '+extra+' Décris brièvement ce qui change autour de Janna, puis redonne-lui la main.';
  else if(kind==='ask')task='QUESTION HORS JEU DU DÉVELOPPEUR (elle ne fait pas partie de l\'histoire et ne change rien à la partie) : '+extra+'\nRéponds directement, honnêtement et clairement, en t\'appuyant sur tout ce que tu sais (histoire, secrets, règles, fiches, mémoire, journal). Si la réponse n\'est écrite nulle part, dis-le. Aucun récit, aucune ligne @@.';
  else task='MESSAGE DU JOUEUR (Janna) : '+extra;
- return rulesText(kind,extra)+'\n\n=== HISTOIRE ET CADRE ===\n'+loreText()+'\n\n=== QUI SAIT QUOI (état actuel, fait foi'+(OPT.compact?' ; format : id (secret) | sait : … | en partie : … ; tous les autres ignorent':'')+') ===\n'+savoirText()+'\n\n=== FICHES DES PERSONNAGES ===\n'+charSheets(kind,extra)+(FOFF('known')?'':'\n\n=== PERSONNAGES CONNUS (fiches du jeu ; statut et faits appris) ===\n'+charsText())+'\n\n=== SITUATION ===\n'+ctx+'\n\n=== MÉMOIRE DE L\'HISTOIRE JUSQU\'ICI (résumé) ===\n'+(S.memo||'(début de partie)')+((S.vu&&S.vu.length)?'\n\n=== CE QUE LES GAUTHIER ONT VU DE JANNA (acquis, témoins entre parenthèses) ===\n'+S.vu.map(x=>'- '+x).join('\n'):'')+'\n\n=== JOURNAL ===\n'+S.journal.slice(-12).join('\n')+'\n\n=== HISTORIQUE RÉCENT ===\n'+histText()+'\n\n=== À FAIRE MAINTENANT ===\n'+task+(kind==='ask'?'\nRappel : réponse directe hors récit, sans ligne @@.':'\nRappel : récit de '+lenWords()[0]+' à '+lenWords()[1]+' mots, puis dernière ligne @@{...}.');
+ return rulesText(kind,extra)+'\n\n=== HISTOIRE ET CADRE ===\n'+selonTable(loreText())+'\n\n=== QUI SAIT QUOI (état actuel, fait foi'+(OPT.compact?' ; format : id (secret) | sait : … | en partie : … ; tous les autres ignorent':'')+') ===\n'+savoirText()+'\n\n=== FICHES DES PERSONNAGES ===\n'+selonTable(charSheets(kind,extra))+(FOFF('known')?'':'\n\n=== PERSONNAGES CONNUS (fiches du jeu ; statut et faits appris) ===\n'+charsText())+'\n\n=== SITUATION ===\n'+ctx+'\n\n=== MÉMOIRE DE L\'HISTOIRE JUSQU\'ICI (résumé) ===\n'+(S.memo||'(début de partie)')+((S.vu&&S.vu.length)?'\n\n=== CE QUE LES GAUTHIER ONT VU DE JANNA (acquis, témoins entre parenthèses) ===\n'+S.vu.map(x=>'- '+x).join('\n'):'')+'\n\n=== JOURNAL ===\n'+S.journal.slice(-12).join('\n')+'\n\n=== HISTORIQUE RÉCENT ===\n'+histText()+'\n\n=== À FAIRE MAINTENANT ===\n'+task+(kind==='ask'?'\nRappel : réponse directe hors récit, sans ligne @@.':'\nRappel : récit de '+lenWords()[0]+' à '+lenWords()[1]+' mots, puis dernière ligne @@{...}.');
 }
 function jsonAt(str){const st=str.indexOf('{');if(st<0)return null;let d=0,inS=false,esc=false;for(let k=st;k<str.length;k++){const c=str[k];if(inS){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inS=false;continue;}if(c==='"')inS=true;else if(c==='{')d++;else if(c==='}'){d--;if(d===0){try{return JSON.parse(str.slice(st,k+1));}catch(e){return null;}}}}return null;}
 function parseOut(raw){
