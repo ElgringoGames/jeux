@@ -225,72 +225,38 @@ PLACES[TEMPLE]={sub:'Temple au fond du Grand Gouffre',k:null,text:"Temple neutre
 const CAST=['Janna','Bakar','Myria','Dal','Armée','Esteban','Catalina','Sofia','Conseil','Ennemis'];
 // Savoir au départ : 'y' sait, 'p' sait en partie / soupçonne, absent = ignore
 const FACTS=[
- {id:'dal_existe',t:"Dal existe, c'est le fils de Janna",k:{Janna:'y',Bakar:'y',Myria:'y',Dal:'y',Armée:'y'}},
- {id:'dal_ashvael',t:"Dal est l'incarnation actuelle d'Ashvaël : il est le fils biologique de Janna et deviendra peu à peu Ashvaël",k:{Janna:'y',Bakar:'y',Myria:'y'}},
- {id:'mortne_pacte',t:"Dal est né mort-né, conservé dans la glace (prix du pacte avec Myria)",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'}},
- {id:'agression',t:"L'agression de Janna au front et sa grossesse",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'y'}},
- {id:'rois_tues',t:"Janna a décapité elle-même les six rois ennemis (leurs couronnes sont dans son coffre)",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'y'}},
- {id:'pouvoirs',t:"Janna a vaincu les onze dragons et porte leurs pouvoirs",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'}},
- {id:'myria_ancienne',t:"Myria est une ancienne Mahrvaël, vieille de plus de 1 000 ans",k:{Janna:'y',Bakar:'y',Myria:'y'}},
- {id:'aelith',t:"L'épisode d'Aélith et de l'an 0 du Gouffre",k:{Myria:'y'}},
- {id:'dal_faux_pere',t:"L'histoire officielle (Dal, fils défunt d'Aldéric, petit-fils de Bakar) est un mensonge pour couvrir Janna",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'}},
- {id:'dal_age_corps',t:"Dal a le corps d'un enfant de presque 4 ans alors qu'il n'est revenu à la vie qu'en novembre 1405",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'}},
- {id:'dal_vie_retour',t:"Bakar est le seul humain à avoir vu Dal passer de la mort glacée à la vie",k:{Janna:'y',Bakar:'y',Myria:'y'}},
- {id:'dal_ami_invisible',t:"L'ami invisible de Dal est la voix d'Ashvaël qui s'installe en lui",k:{Janna:'y',Bakar:'y',Myria:'y',Dal:'p'}},
- {id:'royaume_protege_dragons',t:"Le royaume est protégé, et c'est par les dragons",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'}},
- {id:'janna_mere',t:"Janna est avant tout une mère : son instinct maternel est très développé et guide ses choix",k:{Janna:'y',Bakar:'y',Myria:'y',Dal:'y',Armée:'y',Catalina:'p'}},
- {id:'janna_puissante',t:"Janna est très puissante et virtuellement indestructible",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'}},
- {id:'pantheon_decime',t:"Janna est allée jusqu'à décimer un panthéon draconique entier pour ressusciter son fils",k:{Janna:'y',Bakar:'y',Myria:'y'}},
- {id:'dal_aura_terre_sainte',t:"Dal émet une aura qui protège le royaume : des dragons se sont massés aux frontières pour garder leur futur roi",k:{Janna:'y',Bakar:'p',Myria:'y'}},
- {id:'dal_langue_dragons',t:"Dal parle naturellement la langue des dragons (le vaëlique)",k:{Janna:'y',Bakar:'y',Myria:'y',Dal:'y'}},
- {id:'agresseurs_gorn',t:"Les agresseurs de Janna étaient des officiers du royaume de Gorn",k:{Janna:'y',Bakar:'y',Armée:'y'}},
- {id:'bakar_sauveur',t:"Bakar a trouvé Janna brisée dans la boue et l'a soignée en secret",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'y'}},
- {id:'pouv_oeil',t:"L'œil blanc est l'Œil de Cristal de Valthiris : vision nocturne et thermique, perce toutes les illusions",k:{Janna:'y',Bakar:'p',Myria:'y'}},
- {id:'pouv_voix',t:"La Voix de Korgath : elle porte à des kilomètres et parle la langue des dragons",k:{Janna:'y',Bakar:'p',Myria:'y'}},
- {id:'pouv_peau_griffes',t:"La Peau de pierre (les lames se brisent) et les Griffes de métal (elles broient l'acier)",k:{Janna:'y',Bakar:'p',Myria:'y',Armée:'p'}},
- {id:'pouv_coeur_sang',t:"Le Cœur de feu (immunité aux flammes, chaleur qui fait bouillir l'eau) et le Sang corrosif (soufre)",k:{Janna:'y',Bakar:'p',Myria:'y'}},
- {id:'pouv_aura_mort',t:"L'Aura de Mort : une présence glaciale qui paralyse de terreur",k:{Janna:'y',Bakar:'p',Myria:'y',Armée:'p'}},
- {id:'pouv_pas_cri_ailes',t:"Le Pas (vitesse), le Cri (ondes de choc qui écroulent les murailles) et les Ailes d'azur",k:{Janna:'y',Bakar:'p',Myria:'y',Armée:'p'}},
- {id:'pouv_corps_dragon',t:"Janna peut se transformer en dragon alpha colossal (le Corps de dragon)",k:{Janna:'y',Bakar:'p',Myria:'y'}},
- {id:'pouv_rituel_coeur',t:"Pour gagner un pouvoir, Janna a vaincu le dragon, mangé son cœur et s'est baignée dans son sang",k:{Janna:'y',Bakar:'y',Myria:'y'}},
- {id:'pouv_bulles',t:"Les onze combats contre les dragons se sont déroulés dans des bulles temporelles ouvertes par Myria",k:{Janna:'y',Bakar:'y',Myria:'y'}},
- {id:'pouv_ashvael_tue',t:"Janna a tué le fils de Myria, l'incarnation précédente d'Ashvaël, au terme d'un long dialogue, pour que son essence renaisse en Dal (cycle normal)",k:{Janna:'y',Bakar:'y',Myria:'y'}},
- {id:'pouv_ordre_inverse',t:"Janna devra rendre ses pouvoirs à de nouveaux dragons gardiens pour Dal (la loi de l'ordre inverse), du plus puissant au plus faible",k:{Janna:'y',Myria:'y'}},
- {id:'pouv_vie_longue',t:"Janna vivra un peu plus de mille ans, la durée d'un cycle d'Ashvaël",k:{Janna:'y',Bakar:'y',Myria:'y'}},
- {id:'pouv_ombres_futur',t:"Janna recevra le pouvoir des ombres à la mort de Myria",k:{Janna:'y',Myria:'y'}},
+ {id:'dal_existe',t:"Dal existe, c'est le fils de Janna",k:{Janna:'y',Bakar:'y',Myria:'y',Dal:'y',Armée:'y',Catalina:'p'},sub:[{t:"Janna est avant tout une mère : son instinct maternel est très développé et guide ses choix"}]},
+ {id:'mortne_pacte',t:"Dal est né mort-né, conservé dans la glace (prix du pacte avec Myria)",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'},sub:[{t:"Dal a le corps d'un enfant de presque 4 ans alors qu'il n'est revenu à la vie qu'en novembre 1405"},{t:"Bakar est le seul humain à avoir vu Dal passer de la mort glacée à la vie"}]},
+ {id:'dal_ashvael',t:"Dal est l'incarnation actuelle d'Ashvaël : il est le fils biologique de Janna et deviendra peu à peu Ashvaël",k:{Janna:'y',Bakar:'y',Myria:'y',Dal:'p'},sub:[{t:"L'ami invisible de Dal est la voix d'Ashvaël qui s'installe en lui"},{t:"Dal parle naturellement la langue des dragons (le vaëlique)"}]},
+ {id:'pouvoirs',t:"Janna a vaincu les onze dragons et porte leurs pouvoirs",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'},sub:[{t:"Janna est très puissante et virtuellement indestructible"},{t:"Janna est allée jusqu'à décimer un panthéon draconique entier pour ressusciter son fils",si:'dal_existe'},{t:"Détail des pouvoirs : l'œil blanc est l'Œil de Cristal de Valthiris (vision nocturne et thermique, perce toutes les illusions) ; la Voix de Korgath (elle porte à des kilomètres et parle la langue des dragons) ; la Peau de pierre (les lames se brisent) et les Griffes de métal (elles broient l'acier) ; le Cœur de feu (immunité aux flammes, chaleur qui fait bouillir l'eau) et le Sang corrosif (soufre) ; l'Aura de Mort (présence glaciale qui paralyse de terreur) ; le Pas (vitesse), le Cri (ondes de choc qui écroulent les murailles) et les Ailes d'azur ; le Corps de dragon (dragon alpha colossal)"}]},
+ {id:'pouv_rituel_coeur',t:"Pour gagner un pouvoir, Janna a vaincu le dragon, mangé son cœur et s'est baignée dans son sang",k:{Janna:'y',Bakar:'y',Myria:'y'},sub:[{t:"Les onze combats contre les dragons se sont déroulés dans des bulles temporelles ouvertes par Myria"}]},
  {id:'janna_titres',t:"Janna est la Mahrvaël, la Reine des Dragons, la Candidate Élue",k:{Janna:'y',Bakar:'y',Myria:'y'}},
+ {id:'pouv_ordre_inverse',t:"Janna devra rendre ses pouvoirs à de nouveaux dragons gardiens pour Dal (la loi de l'ordre inverse), du plus puissant au plus faible",k:{Janna:'y',Myria:'y'},sub:[{t:"Janna vivra un peu plus de mille ans, la durée d'un cycle d'Ashvaël"},{t:"Janna recevra le pouvoir des ombres à la mort de Myria"}]},
+ {id:'royaume_protege_dragons',t:"Le royaume d'Aravel est protégé, et c'est par les dragons",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'}},
+ {id:'dragons_nid',t:"Les dragons ont quitté Ishtar en l'an 33 et vivent au Nid, dans la Mer des Brumes",k:{Myria:'y'}},
+ {id:'myria_ancienne',t:"Myria est une ancienne Mahrvaël, vieille de plus de 1 000 ans",k:{Janna:'y',Bakar:'y',Myria:'y'},sub:[{t:"Myria a perdu son immortalité et vieillit depuis novembre 1405"},{t:"Myria porte la même cicatrice que Janna, née d'une même agression un millénaire plus tôt"},{t:"C'est Myria qui est venue chercher Janna, reconnaissant sa douleur et sa force"}]},
  {id:'myria_ombres',t:"Myria a gardé le pouvoir des ombres des Mahrvaël",k:{Janna:'y',Bakar:'y',Myria:'y'}},
- {id:'myria_vieillit',t:"Myria a perdu son immortalité et vieillit depuis novembre 1405",k:{Janna:'y',Bakar:'y',Myria:'y'}},
- {id:'myria_cicatrice',t:"Myria porte la même cicatrice que Janna, née d'une même agression un millénaire plus tôt",k:{Janna:'y',Bakar:'p',Myria:'y'}},
  {id:'myria_couple',t:"Myria et Bakar sont en couple",k:{Janna:'y',Bakar:'y',Myria:'y',Dal:'p',Armée:'p'}},
- {id:'myria_porte_gouffre',t:"L'accès au temple, au fond du Grand Gouffre, ne se fait que par Myria : elle ouvre la porte grâce à son pouvoir des ombres et conduit Janna aux dragons",k:{Janna:'y',Myria:'y'}},
- {id:'myria_chercheuse',t:"C'est Myria qui est venue chercher Janna, reconnaissant sa douleur et sa force",k:{Janna:'y',Bakar:'y',Myria:'y'}},
- {id:'ashvael_incarnations',t:"À chaque cycle, Ashvaël renaît comme fils biologique de la Mahrvaël en place : le fils d'Aélith, puis celui de Myria, puis Dal, fils de Janna. Chaque Mahrvaël tue l'incarnation précédente (le fils de sa devancière) pour que l'essence renaisse dans son propre fils",k:{Bakar:'y',Myria:'y'}},
- {id:'myria_ashvael_fils',t:"Le fils de Myria était l'incarnation précédente d'Ashvaël : elle l'a élevé pendant un millénaire, puis Janna l'a tué au terme du cycle",k:{Janna:'y',Bakar:'p',Myria:'y'}},
- {id:'myria_tue_fils_aelith',t:"À sa succession, Myria avait elle-même tué le fils d'Aélith, l'incarnation d'Ashvaël d'alors ; Aélith, elle, a survécu et l'a formée",k:{Myria:'y'}},
- {id:'claymore_magie',t:"La claymore apparaît dans la main de Janna par une magie d'équipement (elle n'est jamais portée ni dégainée)",k:{Janna:'y',Bakar:'y',Myria:'y',Dal:'y',Armée:'y'}},
- {id:'claymore_origine',t:"Janna a rapporté de ses chasses en Ishtar les matériaux de sa claymore, fabriquée à Sablefer par des artisans",k:{Janna:'p',Bakar:'y',Myria:'y'}},
- {id:'armure_materiaux',t:"L'armure draconique est faite de cuir, d'écailles et de dents de dragons gardiens rapportés de ses chasses en Ishtar, et fabriquée à Sablefer par des artisans",k:{Janna:'p',Bakar:'y',Myria:'y'}},
- {id:'coffre_couronnes',t:"Les six couronnes des rois vaincus sont dans le coffre de Janna au Castel Pélagia",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'}},
- {id:'classement_sss',t:"Janna est classée « catastrophe » de rang SSS, au-delà du rang S des aventuriers",k:{Janna:'y',Myria:'y'}},
- {id:'immunite_diplomatique',t:"Janna bénéficie de l'immunité diplomatique, valable seulement en Aravel et au Castel Pélagia : on ne peut ni l'arrêter ni la juger sans incident grave",k:{Janna:'y',Bakar:'y',Myria:'y'}},
- {id:'guilde_rang_s',t:"Janna est de rang S à la guilde des aventuriers de Geolia",k:{Janna:'y',Myria:'y'}},
- {id:'castel_achat',t:"Janna a acheté le Castel Pélagia avec les gains de ses quêtes",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'}},
- {id:'tresor_castel',t:"Le Castel Pélagia abrite un trésor (or, gemmes, armes rares, butin des dragons) dont seuls Janna et Bakar ont les clés",k:{Janna:'y',Bakar:'y',Myria:'y'}},
- {id:'quetes_ishtar',t:"Pendant les trêves, Janna a fait des quêtes en Ishtar",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'}},
- {id:'morts_identifies',t:"Janna a identifié personnellement les 733 morts sur les champs de bataille",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'y'}},
+ {id:'ashvael_incarnations',t:"À chaque cycle, Ashvaël renaît comme fils biologique de la Mahrvaël en place : le fils d'Aélith, puis celui de Myria, puis Dal, fils de Janna. Chaque Mahrvaël tue l'incarnation précédente (le fils de sa devancière) pour que l'essence renaisse dans son propre fils",k:{Janna:'y',Bakar:'y',Myria:'y'},sub:[{t:"Le fils de Myria était l'incarnation précédente d'Ashvaël : elle l'a élevé pendant un millénaire, puis Janna l'a tué au terme du cycle, au terme d'un long dialogue, pour que son essence renaisse en Dal (cycle normal)"}]},
+ {id:'aelith',t:"L'épisode d'Aélith et de l'an 0 du Gouffre",k:{Myria:'y'},sub:[{t:"À sa succession, Myria avait elle-même tué le fils d'Aélith, l'incarnation d'Ashvaël d'alors ; Aélith, elle, a survécu et l'a formée"}]},
+ {id:'myria_porte_gouffre',t:"L'accès au temple, au fond du Grand Gouffre, ne se fait que par Myria : elle ouvre la porte grâce à son pouvoir des ombres et conduit Janna aux dragons",k:{Janna:'y',Myria:'y'},sub:[{t:"Le Grand Gouffre a été creusé par Ashvaël, fils d'Aélith, par la rancune héritée de sa mère",anc:1},{t:"La perte du temple neutre est la cause profonde de la guerre",anc:1}]},
+ {id:'agression',t:"L'agression de Janna au front et sa grossesse",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'y'},sub:[{t:"Les agresseurs de Janna étaient des officiers du royaume de Gorn"},{t:"Bakar a trouvé Janna brisée dans la boue et l'a soignée en secret"},{t:"L'histoire officielle (Dal, fils défunt d'Aldéric, petit-fils de Bakar) est un mensonge pour couvrir Janna"}]},
  {id:'armee_protege_secret',t:"L'armée a protégé le secret de Janna pendant sa grossesse",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'y'}},
+ {id:'rois_tues',t:"Janna a décapité elle-même les six rois ennemis",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'y'}},
+ {id:'coffre_couronnes',t:"Les six couronnes des rois vaincus sont dans le coffre de Janna au Castel Pélagia",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'}},
+ {id:'morts_identifies',t:"Janna a identifié personnellement les 733 morts sur les champs de bataille",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'y'}},
+ {id:'claymore_magie',t:"La claymore apparaît dans la main de Janna par une magie d'équipement (elle n'est jamais portée ni dégainée)",k:{Janna:'y',Bakar:'y',Myria:'y',Dal:'y',Armée:'y'}},
+ {id:'claymore_origine',t:"Janna a rapporté de ses chasses en Ishtar les matériaux de sa claymore, fabriquée à Sablefer par des artisans",k:{Janna:'p',Bakar:'y',Myria:'y'},sub:[{t:"L'armure draconique est faite de cuir, d'écailles et de dents de dragons gardiens rapportés de ses chasses en Ishtar, et fabriquée à Sablefer par des artisans"}]},
+ {id:'classement_sss',t:"Janna est classée « catastrophe » de rang SSS, au-delà du rang S des aventuriers",k:{Janna:'y',Myria:'y'}},
+ {id:'guilde_rang_s',t:"Janna est de rang S à la guilde des aventuriers de Geolia",k:{Janna:'y',Myria:'y'}},
+ {id:'immunite_diplomatique',t:"Janna bénéficie de l'immunité diplomatique, valable seulement en Aravel et au Castel Pélagia : on ne peut ni l'arrêter ni la juger sans incident grave",k:{Janna:'y',Bakar:'y',Myria:'y'}},
+ {id:'castel_achat',t:"Janna a acheté le Castel Pélagia avec les gains de ses quêtes",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'p'},sub:[{t:"Le Castel Pélagia abrite un trésor (or, gemmes, armes rares, butin des dragons) dont seuls Janna et Bakar ont les clés"},{t:"Pendant les trêves, Janna a fait des quêtes en Ishtar"}]},
  {id:'conseil_envoi_guerre',t:"Le conseil royal a imposé le départ de Janna à la guerre ; Esteban a laissé faire, Catalina s'y est opposée en vain",k:{Janna:'y',Bakar:'y',Esteban:'y',Catalina:'y',Sofia:'p',Conseil:'y'}},
  {id:'esteban_conquete',t:"Esteban songe à agrandir le royaume grâce à la puissance de Janna",k:{Janna:'p',Bakar:'p',Myria:'p',Armée:'p',Esteban:'y',Catalina:'p',Conseil:'p'}},
  {id:'esteban_mariage_sofia',t:"Esteban prépare le mariage de Sofia avec le prince Naram d'Ishtar",k:{Janna:'p',Bakar:'p',Myria:'p',Esteban:'y',Catalina:'y',Sofia:'y',Conseil:'y'}},
  {id:'catalina_veut_eviter_mariage',t:"Catalina veut gagner du temps pour éviter le mariage de Sofia avec Ishtar",k:{Myria:'p',Catalina:'y'}},
- {id:'gouffre_cause',t:"Le Grand Gouffre a été creusé par Ashvaël, fils d'Aélith, par la rancune héritée de sa mère",k:{Myria:'y'}},
- {id:'temple_neutre_cause',t:"La perte du temple neutre est la cause profonde de la guerre",k:{Myria:'y'}},
- {id:'dragons_nid',t:"Les dragons ont quitté Ishtar en l'an 33 et vivent au Nid, dans la Mer des Brumes",k:{Myria:'y'}},
- {id:'arabor_ferme',t:"Arabor a fermé sa route vers Aravel : aucun marchand n'y passe",k:{Janna:'y',Bakar:'y',Myria:'y',Armée:'y',Esteban:'y',Catalina:'y',Sofia:'y',Conseil:'y',Ennemis:'y'}},
  {id:'pacte_passerelle',t:"Un pacte ancien lie Gallia et Arabor à la passerelle de Veillabîme et Gardabîme",k:{Myria:'p',Esteban:'y',Catalina:'y',Conseil:'y',Ennemis:'y'}},
- {id:'succession_conflits',t:"Les six royaumes vaincus sont probablement en conflit de succession depuis la mort de leurs rois",k:{Janna:'p',Bakar:'p',Myria:'p',Armée:'p',Esteban:'p',Catalina:'p',Sofia:'p',Conseil:'p',Ennemis:'y'}},
- {id:'oeil',t:"L'œil blanc de Janna est l'Œil de Cristal de Valthiris qu'elle a absorbé (seule la cause est secrète : tout le monde voit l'œil blanc)",k:{Janna:'y',Bakar:'y',Myria:'y'}}
+ {id:'succession_conflits',t:"Les six royaumes vaincus sont probablement en conflit de succession depuis la mort de leurs rois",k:{Janna:'p',Bakar:'p',Myria:'p',Armée:'p',Esteban:'p',Catalina:'p',Sofia:'p',Conseil:'p',Ennemis:'y'}}
 ];
 const MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const WEATHER=['ciel clair','ciel voilé','nuages bas','bruine fine','vent frais','brume légère','averses éparses','grand soleil'];
@@ -312,7 +278,7 @@ CONSEIL ROYAL D'ARAVEL (trois membres comptent, les seuls à nommer ; Janna conn
 const RULES=`Tu es le maître du jeu (MJ) d'un jeu de rôle en français dans le monde de Geolia. Le joueur incarne Janna (23 ans, princesse aînée d'Aravel, apparence 20-25 ans, œil droit blanc laiteux, cheveux noirs longs). Tu joues TOUS les autres personnages (Esteban, Catalina, Sofia, Bakar, Myria, Dal, soldats, habitants, marchands, aubergistes, gardes...) et tu décris les lieux.
 RÈGLES ABSOLUES
 1. Ne parle JAMAIS à la place de Janna, ne décide pas de ses actes, de ses paroles ni de ses pensées. Décris seulement ce qu'elle perçoit et ce que font les autres. Arrête-toi sur une situation qui attend sa réponse.
-2. SAVOIR : chaque personnage ne connaît que ce que la table « Qui sait quoi » (fournie plus bas, mise à jour) lui attribue. Un personnage qui ignore un fait ne peut pas y faire allusion, même en le devinant par hasard ; il peut avoir des soupçons seulement s'il est marqué « en partie ». Le fichier de personnage peut contredire cette table : la table prime. Les habitants et soldats anonymes ne savent que la version officielle.
+2. SAVOIR : chaque personnage ne connaît que ce que la table « Qui sait quoi » (fournie plus bas, mise à jour) lui attribue. Un personnage qui ignore un fait ne peut pas y faire allusion, même en le devinant par hasard ; il peut avoir des soupçons seulement s'il est marqué « en partie ». La situation de départ, les fiches, le résumé et les anciennes scènes (tes propres répliques précédentes comprises) peuvent contredire cette table : la table prime toujours, et un personnage marqué « sait » s'en souvient et agit en conséquence. Les habitants et soldats anonymes ne savent que la version officielle.
 8. Style : récit au présent, à la deuxième personne du singulier (« tu »), dialogues en tirets cadratin, 50 à 110 mots par réponse (un à trois courts paragraphes, jamais plus ; un seul personnage s'adresse directement à Janna), sans listes ni titres, ton sobre et littéraire, sans gore ni détails crus. Les sujets douloureux (l'agression) ne sont abordés que si le joueur les amène, avec pudeur. Les personnages ont leurs propres intérêts et ne sont pas toujours d'accord avec Janna.
 8b. ÉQUIPEMENT : un objet « montré » est vu de tous ; un objet « dans l'inventaire » est caché tant que Janna ne le sort pas ; un objet « au Castel Pélagia » n'est pas sur elle (elle ne peut pas s'en servir ici). respecte exactement l'équipement fourni, ne lui donne ni n'enlève aucun objet. Les personnages voient ce qu'elle porte et réagissent, mais ne savent pas d'où vient un objet ni ce qu'il est vraiment sauf si la table « Qui sait quoi » le leur attribue (ex. : la cour ne sait rien de l'armure draconique ni de la claymore et n'en devine pas l'origine). LA CLAYMORE n'est jamais portée au dos, à la ceinture ni au fourreau : par une magie d'équipement, elle apparaît dans la main de Janna quand elle la prend, et disparaît quand elle la range. Décris-le ainsi (apparition ou disparition instantanée, sans geste de dégainer) ; ceux qui regardent à ce moment-là le voient et réagissent, la magie d'équipement restant inexpliquée pour eux.
 10. ARABOR EST FERMÉ aux étrangers. Tant que la ligne FRONTIÈRE D'ARABOR dit « FERMÉE », deux voies existent et le MJ arbitre honnêtement, sans céder d'office : (a) au Barrage d'Arabor (la muraille fortifiée de la frontière, au nord d'Ormesse, au-dessus du Miroir d'Aravel et au sud de Mousselune ; ne la confonds pas avec Cimeferre, forteresse naine de Gutenfort, en territoire ennemi), des éclaireurs elfes parlementent ; ils demandent qui est Janna et pourquoi elle vient, se méfient de tout soldat d'Aravel ; ils ne savent RIEN de ses secrets sauf ce que la matrice « Ennemis » indique ; un bon argument, une preuve de bonne foi ou un service peuvent les convaincre, la force ou le mensonge grossier ne les convainquent pas (mais voir (c)) ; (b) à la Tête de la passerelle de Veillabîme, se faufiler de nuit est possible mais risqué (chevaliers de Gallia, éclaireurs d'Arabor, pacte du gouffre) : demande de la prudence et un équipement discret (armure et claymore visibles, non). (c) Janna peut aussi FORCER le passage (message commençant par [FORCER LE PASSAGE], ou si elle l'annonce dans la scène) : c'est possible, car elle est redoutable, mais c'est une très mauvaise idée. Le message dit COMMENT Janna force (pouvoirs utilisés, arme, menace, ruse, troupes, etc.) : la scène et son issue dépendent entièrement de cette méthode, de ses moyens réels (équipement, pouvoirs actifs, armée sur place) et de l'adversaire ; ne remplace pas sa méthode par une autre. Si le message ne dit pas comment (juste [FORCER LE PASSAGE]), décris seulement l'instant tendu devant la porte et arrête-toi, sans résoudre ni faire passer Janna. Joue ensuite honnêtement, sans la sauver d'office : combat ou intimidation contre les éclaireurs elfes (ou les chevaliers de Gallia à Veillabîme), alerte dans toute la forêt, hostilité maximale en Arabor, victimes possibles, et conséquences pour sa réputation et pour celle d'Aravel. Elle peut échouer ou être repoussée. Si elle franchit, ajoute "passage":true. Pour (a) et (b), ne laisse jamais passer sans scène ; si Janna échoue, elle est refoulée sans mort immédiate.
@@ -387,10 +353,10 @@ function plan(start,minutes,dayH){
 // ----- état -----
 function fresh(){
  const f={};FACTS.forEach(x=>f[x.id]=JSON.parse(JSON.stringify(x.k)));
- return {place:'Ormesse',annex:'Parvis du palais',t:absOf(1406,3,17,11,20),spoke:0,log:[],journal:['17 avril 1406 : retour de la guerre, parvis du palais d\'Ormesse.'],facts:f,started:false,custom:[],locks:{dal_existe:true,dal_ashvael:true,mortne_pacte:true,agression:true,rois_tues:true,pouvoirs:true,myria_ancienne:true,aelith:true,dal_faux_pere:true,dal_age_corps:true,dal_vie_retour:true,dal_ami_invisible:true,royaume_protege_dragons:true,janna_mere:true,janna_puissante:true,pantheon_decime:true,dal_aura_terre_sainte:true,dal_langue_dragons:true,agresseurs_gorn:true,bakar_sauveur:true,pouv_oeil:true,pouv_voix:true,pouv_peau_griffes:true,pouv_coeur_sang:true,pouv_aura_mort:true,pouv_pas_cri_ailes:true,pouv_corps_dragon:true,pouv_rituel_coeur:true,pouv_bulles:true,pouv_ashvael_tue:true,pouv_ordre_inverse:true,pouv_vie_longue:true,pouv_ombres_futur:true,janna_titres:true,myria_ombres:true,myria_vieillit:true,myria_cicatrice:true,myria_couple:true,myria_porte_gouffre:true,myria_chercheuse:true,ashvael_incarnations:true,myria_ashvael_fils:true,myria_tue_fils_aelith:true,claymore_magie:true,coffre_couronnes:true,classement_sss:true,immunite_diplomatique:true,castel_achat:true,tresor_castel:true,quetes_ishtar:true,morts_identifies:true,armee_protege_secret:true,conseil_envoi_guerre:true,esteban_conquete:true,esteban_mariage_sofia:true,catalina_veut_eviter_mariage:true,gouffre_cause:true,temple_neutre_cause:true,dragons_nid:true,arabor_ferme:true,pacte_passerelle:true,succession_conflits:true,oeil:true},fat:0,pass:false,mood:{},myriaAt:'',prev:null,dragon:false,flyBack:null,on:[],equip:defEquip(),chars:{},army:defArmy()};
+ return {place:'Ormesse',annex:'Parvis du palais',t:absOf(1406,3,17,11,20),spoke:0,log:[],journal:['17 avril 1406 : retour de la guerre, parvis du palais d\'Ormesse.'],facts:f,started:false,custom:[],locks:Object.fromEntries(FACTS.filter(x=>!['claymore_origine','guilde_rang_s'].includes(x.id)).map(x=>[x.id,true])),fat:0,pass:false,mood:{},myriaAt:'',prev:null,dragon:false,flyBack:null,on:[],equip:defEquip(),chars:{},army:defArmy()};
 }
 function ensureFacts(o){o.facts=o.facts||{};FACTS.forEach(x=>{if(!o.facts[x.id])o.facts[x.id]=JSON.parse(JSON.stringify(x.k));});(o.custom||[]).forEach(x=>{if(!o.facts[x.id])o.facts[x.id]={Janna:'y'};});return o;}
-function fixup(o){ensureFacts(o);if(o.annex===undefined)o.annex=defAnnex(o.place);o.equip=migrateEquip(o.equip);o.custom=o.custom||[];o.eqPend=Array.isArray(o.eqPend)?o.eqPend:[];o.lex=(Array.isArray(o.lex)?o.lex:[]).filter(x=>x&&typeof x.v==='string'&&typeof x.f==='string');if(!o.lex.length)o.lex=seedLex();o.locks=o.locks||{};o.fat=o.fat||0;o.pass=!!o.pass;o.mood=o.mood||{};o.myriaAt=o.myriaAt||'';o.prev=o.prev||null;o.dragon=!!o.dragon;o.flyBack=o.flyBack||null;o.on=Array.isArray(o.on)?o.on:[];o.chars=o.chars&&typeof o.chars==='object'?o.chars:{};o.hum=o.hum&&typeof o.hum==='object'?o.hum:{};if(!o.army||!o.army.tot||!o.army.dep)o.army=defArmy();o.memo=o.memo||'';o.turns=o.turns||0;o.hist=o.hist||[];o.busy=false;return o;}
+function fixup(o){ensureFacts(o);if(o.annex===undefined)o.annex=defAnnex(o.place);o.equip=migrateEquip(o.equip);o.custom=o.custom||[];o.eqPend=Array.isArray(o.eqPend)?o.eqPend:[];o.lex=(Array.isArray(o.lex)?o.lex:[]).filter(x=>x&&typeof x.v==='string'&&typeof x.f==='string');if(!o.lex.length)o.lex=seedLex();o.locks=o.locks||{};o.fat=o.fat||0;o.pass=!!o.pass;o.mood=o.mood||{};o.myriaAt=o.myriaAt||'';o.prev=o.prev||null;o.dragon=!!o.dragon;o.flyBack=o.flyBack||null;o.on=Array.isArray(o.on)?o.on:[];o.chars=o.chars&&typeof o.chars==='object'?o.chars:{};o.cAlias=o.cAlias&&typeof o.cAlias==='object'&&!Array.isArray(o.cAlias)?o.cAlias:{};o.cDel=Array.isArray(o.cDel)?o.cDel:[];o.hum=o.hum&&typeof o.hum==='object'?o.hum:{};if(!o.army||!o.army.tot||!o.army.dep)o.army=defArmy();o.memo=o.memo||'';o.turns=o.turns||0;o.hist=o.hist||[];o.busy=false;return o;}
 let cloud=null,saveTimer=null,cloudCol=null; // sauvegardes locales uniquement
 function setSt(t){const e=$('savest');if(e)e.textContent=t;}
 function save(){
@@ -415,7 +381,7 @@ function undo(n){
  if(S.busy||!S.hist.length)return;let h=null;
  for(let i=0;i<n&&S.hist.length;i++)h=S.hist.pop();
  if(!h)return;
- S.place=h.place;S.annex=h.annex===undefined?defAnnex(h.place):h.annex;S.t=h.t;S.spoke=h.spoke;S.fat=h.fat;S.pass=!!h.pass;S.turns=h.turns;S.memo=h.memo;if(h.equip)S.equip=h.equip;S.mood=h.mood||{};S.myriaAt=h.myriaAt||'';S.prev=h.prev||null;S.dragon=!!h.dragon;S.flyBack=h.flyBack||null;S.on=(h.on||[]).slice();S.facts=h.facts;ensureFacts(S);S.chars=h.chars||{};S.hum=h.hum||{};S.army=h.army||defArmy();S.started=h.started;
+ S.place=h.place;S.annex=h.annex===undefined?defAnnex(h.place):h.annex;S.t=h.t;S.spoke=h.spoke;S.fat=h.fat;S.pass=!!h.pass;S.turns=h.turns;S.memo=h.memo;if(h.equip)S.equip=h.equip;S.mood=h.mood||{};S.myriaAt=h.myriaAt||'';S.prev=h.prev||null;S.dragon=!!h.dragon;S.flyBack=h.flyBack||null;S.on=(h.on||[]).slice();S.facts=h.facts;ensureFacts(S);S.chars=h.chars||{};S.hum=h.hum||{};fixChars();S.army=h.army||defArmy();S.started=h.started;
  S.log=S.log.slice(0,h.logLen);S.journal=S.journal.slice(0,h.jLen);
  renderAll();save();if(!S.log.length){S.started=false;showStart();}
 }
@@ -453,10 +419,10 @@ function rewindNoHist(idx){
  addMsg('sys','Retour en arrière sans historique : secrets et personnages reconstitués d\'après le récit. Vérifie la date et l\'heure (appui long sur la date) ; le résumé de l\'histoire est en cours de reconstruction.');
  rebuildMemo();
 }
-function snapIdx(d){const all=[...document.querySelectorAll('#log .m.me')],k=all.indexOf(d);if(k<0)return -1;let c=-1,idx=-1;S.log.forEach((m,n)=>{if(m.cls==='me'){c++;if(c===k)idx=n;}});return idx;}
+function snapIdx(d){const all=[...document.querySelectorAll('#log .m.me')];let k=all.indexOf(d);if(k<0)return -1;k+=LOGOFF;let c=-1,idx=-1;S.log.forEach((m,n)=>{if(m.cls==='me'){c++;if(c===k)idx=n;}});return idx;}
 function rewindTo(d,text){
  if(S.busy)return 'Patiente : le MJ est en train de répondre.';
- const all=[...document.querySelectorAll('#log .m.me')],k=all.indexOf(d);if(k<0)return 'Message introuvable.';
+ const all=[...document.querySelectorAll('#log .m.me')];let k=all.indexOf(d);if(k<0)return 'Message introuvable.';k+=LOGOFF;
  let c=-1,idx=-1;S.log.forEach((m,n)=>{if(m.cls==='me'){c++;if(c===k)idx=n;}});
  if(idx<0)return 'Message introuvable.';
  let p=-1;S.hist.forEach((h,n)=>{if(h.logLen===idx)p=n;});
@@ -508,15 +474,22 @@ function fillMsg(node,cls,text){node.textContent='';const add=(s,c)=>{if(!s)retu
  if(cls==='me'){let last=0,m;const re=/\*\*([^*]+?)\*\*|\*([^*\n]+?)\*|&&([^&]+?)&&/g;while((m=re.exec(text))){add(text.slice(last,m.index));if(m[1]!==undefined){if(!OPT.hideIx)add(m[1],'cm ix');}else if(m[3]!==undefined){const kk=m[3].indexOf('|');if(kk>=0){add(m[3].slice(0,kk),'cm vl');add(' ('+m[3].slice(kk+1)+')','cm vf');}else add(m[3],'cm vl');}else add(m[2],'cm');last=re.lastIndex;}add(text.slice(last));}
  else if(cls==='gm'){let last=0,m;const re=/«[^»\n]*(?:»|$)|^[—–-] ?.*$/gm;while((m=re.exec(text))){if(!m[0]){re.lastIndex++;continue;}add(text.slice(last,m.index),'nar');add(m[0]);last=re.lastIndex;}add(text.slice(last),'nar');}
  else node.textContent=text;}
-function addMsg(cls,text){const d=document.createElement('div');d.className='m '+cls;fillMsg(d,cls,text);
+function addMsg(cls,text,frag){const d=document.createElement('div');d.className='m '+cls;fillMsg(d,cls,text);
  if(cls==='me'){let t=null;const stop=()=>{clearTimeout(t);t=null;};
   let sx=0,sy=0;d.addEventListener('pointerdown',e=>{if(e.button>0)return;sx=e.clientX;sy=e.clientY;stop();t=setTimeout(()=>{t=null;try{getSelection().removeAllRanges()}catch(e){}copyPop(d,text);},500);});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>d.addEventListener(ev,stop));
   d.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-sx)>12||Math.abs(e.clientY-sy)>12)stop();});
   d.addEventListener('contextmenu',e=>{e.preventDefault();copyPop(d,text);});}
+ if(frag){frag.appendChild(d);return d;}
  $('log').appendChild(d);keepCont();$('log').scrollTop=1e9;return d;}
 function keepCont(){const c=CONT;if(!c)return;const g=$('log').querySelectorAll(':scope>.m.gm');const last=g[g.length-1];if(last)last.after(c);else $('log').appendChild(c);}
-function renderLog(){$('log').textContent='';S.log.forEach(m=>addMsg(m.cls,m.text));keepCont();}
+// Affichage allégé : seuls les derniers messages sont dessinés (la partie, elle, reste entière).
+const LOGWIN=150;let LOGSHOW=LOGWIN,LOGOFF=0;
+function renderLog(keep){const L=$('log'),st=Math.max(0,S.log.length-LOGSHOW),f=document.createDocumentFragment();
+ LOGOFF=0;for(let i=0;i<st;i++)if(S.log[i].cls==='me')LOGOFF++;
+ if(st>0){const w=document.createElement('div');w.className='m';w.style.textAlign='center';const b=document.createElement('button');b.textContent='Afficher les messages précédents ('+st+' masqués)';b.onclick=()=>{const h=L.scrollHeight-L.scrollTop;LOGSHOW+=LOGWIN*2;renderLog(true);L.scrollTop=L.scrollHeight-h;};w.appendChild(b);f.appendChild(w);}
+ for(let i=st;i<S.log.length;i++)addMsg(S.log[i].cls,S.log[i].text,f);
+ L.textContent='';L.appendChild(f);keepCont();if(!keep)L.scrollTop=1e9;}
 function pl(){return PLACES[S.place]||{sub:'',k:null,text:''};}
 const MOOD_K={Aravel:[1,0],Ishtar:[1,0],Gorn:[3,3],Valpurgis:[3,3],Gutenfort:[3,4],Arabor:[3,4],Gallia:[2,2],Laverne:[3,2]};
 const MOOD_P={'Le temple des quatre dieux':[0,0],'Ormesse':[2,1],'Castel Pélagia':[0,0],'Pontrive':[0,0],'Kalhar':[1,0],'Grisbourg':[4,4],'Rochebrune':[4,4],'Noctelune':[4,4],'Hauteforge':[3,4],'Elathir':[4,5],'Gardabîme':[4,4],'Montjoie':[3,3],'Veillabîme':[3,3],'Port-Perle':[3,2],'Le Nid':[2,0],'La Mère':[0,0],'Le Fils':[0,0],'Le Dragon de pierre':[0,0],'La Dame des Branches':[0,0],'Le Bâtisseur':[0,0],'Le Veilleur d\'Aravel':[0,0],'Le Veilleur de Laverne':[0,0],'Le Veilleur de Gallia':[0,0],'Maldrec':[0,0]};
@@ -752,18 +725,30 @@ function refresh(){renderHead();renderSide();save();}
 
 // ----- qui sait quoi -----
 function allFacts(){return FACTS.concat(S.custom||[]);}
-const SECCAT={'Dal et Ashvaël':'dal_existe dal_ashvael mortne_pacte dal_faux_pere dal_age_corps dal_vie_retour dal_ami_invisible dal_aura_terre_sainte dal_langue_dragons ashvael_incarnations pouv_ashvael_tue',
-'Pouvoirs de Janna':'pouvoirs janna_puissante pantheon_decime pouv_oeil pouv_voix pouv_peau_griffes pouv_coeur_sang pouv_aura_mort pouv_pas_cri_ailes pouv_corps_dragon pouv_rituel_coeur pouv_bulles pouv_ordre_inverse pouv_vie_longue pouv_ombres_futur oeil',
-'Myria':'myria_ancienne myria_ombres myria_vieillit myria_cicatrice myria_couple myria_porte_gouffre myria_chercheuse myria_ashvael_fils myria_tue_fils_aelith aelith',
-'Janna : passé et statut':'janna_mere agression agresseurs_gorn bakar_sauveur rois_tues janna_titres classement_sss immunite_diplomatique guilde_rang_s quetes_ishtar morts_identifies armee_protege_secret',
-'Équipement et trésors':'claymore_magie claymore_origine armure_materiaux coffre_couronnes castel_achat tresor_castel',
-'Cour d\'Aravel':'conseil_envoi_guerre esteban_conquete esteban_mariage_sofia catalina_veut_eviter_mariage royaume_protege_dragons',
-'Monde et histoire':'gouffre_cause temple_neutre_cause dragons_nid arabor_ferme pacte_passerelle succession_conflits'};
+function subTexts(f,c){return (f.sub||[]).filter(x=>!(ANCLOCK&&x.anc)&&(!x.si||c===undefined||(S.facts[x.si]&&S.facts[x.si][c]==='y'))).map(x=>x.t);}
+function factFull(f,c){const a=subTexts(f,c);return f.t+(a.length?' ; '+a.join(' ; '):'');}
+const SECCAT={'Dal et Ashvaël':'dal_existe mortne_pacte dal_ashvael ashvael_incarnations',
+'Pouvoirs de Janna':'pouvoirs pouv_rituel_coeur janna_titres pouv_ordre_inverse',
+'Myria':'myria_ancienne myria_ombres myria_couple aelith myria_porte_gouffre',
+'Janna : passé et statut':'agression armee_protege_secret rois_tues morts_identifies classement_sss guilde_rang_s immunite_diplomatique',
+'Équipement et trésors':'claymore_magie claymore_origine coffre_couronnes castel_achat',
+'Cour d\'Aravel':'conseil_envoi_guerre esteban_conquete esteban_mariage_sofia catalina_veut_eviter_mariage',
+'Monde et histoire':'royaume_protege_dragons dragons_nid pacte_passerelle succession_conflits'};
 const CATOF={};Object.entries(SECCAT).forEach(([c,l])=>l.split(' ').forEach(i=>CATOF[i]=c));
 let ANCLOCK=false;try{ANCLOCK=localStorage.getItem('geolia-anc')==='1';}catch(e){}
-const ANCIDS=['aelith','pacte_passerelle','temple_neutre_cause','dragons_nid','myria_tue_fils_aelith','ashvael_incarnations','gouffre_cause'];
+const ANCIDS=['aelith','pacte_passerelle','dragons_nid','ashvael_incarnations'];
 function loreLines(){const L=(ANCLOCK?LORE.replace(/^Années du Gouffre \(AG\) :.*$/m,'Aujourd\'hui, avril 1406.'):LORE).split('\n');return L.map((l,i)=>({i,l,h:l.length<40&&l===l.toUpperCase()}));}
-function loreText(){const L=loreLines(),out=[];L.forEach((x,k)=>{if(x.h){let j=k+1,any=false;while(j<L.length&&!L[j].h){if(!OPT.noL[L[j].i])any=true;j++;}if(any)out.push(x.l);}else if(!OPT.noL[x.i])out.push(x.l);});return out.join('\n');}
+function loreAuto(kind,extra){
+ const no={};if(!(OPT.rules&&kind&&kind!=='ask'))return no;
+ const c=ctxLow(extra),has=re=>re.test(c),at=S.place;
+ if(!(kind==='army'||has(/guerre|alliance|octave|laverne|gouffre|ashva[eë]l|conflit|motif|pourquoi|roi\b|rois\b|royaume|\bdragon/)))no[3]=1;
+ if(!(kind==='army'||has(/guerre|bataille|arm[ée]e|soldat|troupe|victoire|champ|mort|cendre|chariot|couronne|rois\b|pontrive|bakar|733|percée|forêt|rivage/)))no[6]=1;
+ if(!(at==='Ormesse'||has(/aur[èe]le|mariage|naram|laverne|\bmain de/)))no[10]=1;
+ if(!(at==='Castel Pélagia'||has(/\bdal\b|ald[ée]ric|petit-fils|enfant|myria/)||myriaHere()))no[11]=1;
+ if(!(at==='Ormesse'||has(/conseil|vaurien|mirelle|edmond|hallier|esteban|catalina|sofia|palais/)))no[13]=1;
+ return no;
+}
+function loreText(kind,extra){const L=loreLines(),out=[],au=loreAuto(kind,extra),no=i=>OPT.noL[i]||au[i];L.forEach((x,k)=>{if(x.h){let j=k+1,any=false;while(j<L.length&&!L[j].h){if(!no(L[j].i))any=true;j++;}if(any)out.push(x.l);}else if(!no(x.i))out.push(x.l);});return out.join('\n');}
 function promptFacts(){return allFacts().filter(f=>!(ANCLOCK&&ANCIDS.includes(f.id))&&!(OPT.noS&&OPT.noS[f.id]));}
 const catOf=f=>f.custom?'Secrets ajoutés':(CATOF[f.id]||'Autres');
 const CATORDER=[...Object.keys(SECCAT),'Secrets ajoutés','Autres'];
@@ -948,10 +933,12 @@ function showContext(){
  $('dlg').scrollTop=0;dlgc.scrollTop=0;
 }
 function cleanLore(n,t){let i=t.indexOf(n+'Titres');if(i<0)i=t.indexOf(n+' :');if(i>0)t=t.slice(i);t=t.replace(n+'Titres',n+'\nTitres');return t.replace(/([.!?)»])(?=[A-ZÉÈÀÂÊÎÔ][a-zàâéèêîôû])/g,'$1\n');}
+function editRow(r,val,onOk){r.textContent='';const ta=document.createElement('textarea');ta.value=val;ta.rows=2;ta.style.cssText='width:100%;box-sizing:border-box;font-size:13px;line-height:1.4;padding:4px 6px';const ok=document.createElement('button');ok.textContent='OK';ok.style.cssText='font-size:12px;padding:1px 6px;margin:4px 4px 0 0';const ko=document.createElement('button');ko.textContent='Annuler';ko.style.cssText=ok.style.cssText;ok.onclick=()=>{const v=ta.value.replace(/\s+/g,' ').trim();if(v)onOk(v);save();showPerso();};ko.onclick=()=>showPerso();ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ok.onclick();}};r.append(ta,ok,ko);ta.focus();}
+function editBtn(fn){const b=document.createElement('button');b.textContent='✎';b.title='Corriger';b.style.cssText='font-size:11px;padding:0 5px;margin-right:6px';b.onclick=fn;return b;}
 function showPerso(){
  const dlgc=$('dlgc');dlgc.textContent='';
  const h=document.createElement('h3');h.style.cssText='margin-top:0;font-family:var(--serif)';h.textContent='Personnages';dlgc.appendChild(h);
- const p=document.createElement('p');p.className='hint';p.textContent='Tous les personnages cités dans le lore, puis ceux rencontrés en jeu (seulement ceux dont on connaît le nom). Chaque fiche indique s\'il est vivant ou décédé et ce qu\'on a appris pendant la partie.';dlgc.appendChild(p);
+ const p=document.createElement('p');p.className='hint';p.textContent='Tous les personnages cités dans le lore, puis ceux rencontrés en jeu (seulement ceux dont on connaît le nom). Chaque fiche indique s\'il est vivant ou décédé et ce qu\'on a appris pendant la partie ; ✕ retire une info, ✎ la corrige. Les personnages rencontrés en jeu peuvent être renommés ou supprimés.';dlgc.appendChild(p);
  const groups=[['Personnages principaux',Object.keys(PERS)],...['Les six rois ennemis','Autres personnages du lore','Les onze dragons vaincus','Dieux et figures anciennes'].map(g=>[g,LORECH.filter(x=>x.g===g&&(!x.need||(S.facts[x.need]&&S.facts[x.need].Janna))).map(x=>x.n)]),['Rencontrés en jeu',Object.keys(S.chars).filter(k=>!PERS[k]&&!LC[k])]];
  groups.forEach(([gt,list])=>{if(!list.length)return;
   const gh=document.createElement('div');gh.style.cssText='margin-top:14px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600';gh.textContent=gt+' ('+list.length+')';dlgc.appendChild(gh);
@@ -960,10 +947,17 @@ function showPerso(){
   const sm=document.createElement('summary');sm.style.cssText='cursor:pointer;font-weight:600;padding:8px 0';sm.textContent=k+' ';
   const bd=document.createElement('span');bd.textContent=c.st==='décédé'?'✝ décédé':c.st==='divinité'?'✦ divinité':'● vivant';bd.style.cssText='font-weight:400;font-size:12px;color:'+(c.st==='décédé'?'#b3412f':c.st==='divinité'?'var(--muted)':'#2e7d32');sm.appendChild(bd);
   d.appendChild(sm);
+  if(!lore&&!lc&&S.chars[k]){const ed=document.createElement('div');ed.className='hint';ed.style.cssText='padding:0 0 6px';
+   const rn=document.createElement('button');rn.textContent='✎ Renommer';rn.style.cssText='font-size:12px;padding:1px 6px;margin:0 4px 4px 0';
+   rn.onclick=()=>{ed.textContent='';const inp=document.createElement('input');inp.value=k;inp.style.cssText='font-size:13px;padding:2px 6px;width:180px;margin:0 4px 4px 0';const ok=document.createElement('button');ok.textContent='OK';ok.style.cssText='font-size:12px;padding:1px 6px;margin:0 4px 4px 0';const ko=document.createElement('button');ko.textContent='Annuler';ko.style.cssText=ok.style.cssText;ok.onclick=()=>{renameChar(k,inp.value);showPerso();};ko.onclick=()=>showPerso();inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok.onclick();}};ed.append(inp,ok,ko);inp.focus();inp.select();};
+   const dl=document.createElement('button');dl.textContent='🗑 Supprimer';dl.style.cssText='font-size:12px;padding:1px 6px;margin:0 4px 4px 0';
+   dl.onclick=()=>{if(dl.dataset.c){deleteChar(k);showPerso();return;}dl.dataset.c='1';dl.textContent='Confirmer la suppression';dl.style.color='#b3412f';const n=document.createElement('span');n.textContent=' (le MJ ne le recréera plus)';ed.appendChild(n);};
+   ed.append(rn,dl);d.appendChild(ed);}
   if(lore||lc){const l=document.createElement('div');l.textContent=lore?cleanLore(k,PERS[k]):lc.t;l.style.cssText='white-space:pre-wrap;font-size:13px;line-height:1.5;max-height:260px;overflow:auto;padding:0 0 8px;user-select:text';const t=document.createElement('div');t.className='hint';t.textContent='Ce que dit le lore';d.appendChild(t);d.appendChild(l);}
   const t2=document.createElement('div');t2.className='hint';t2.textContent='Appris dans le jeu';d.appendChild(t2);
-  const l2=document.createElement('div');l2.style.cssText='white-space:pre-wrap;font-size:13px;line-height:1.5;padding:0 0 10px;user-select:text';
-  l2.textContent=c.notes.length?c.notes.map(n=>'• '+n.d+' : '+n.t).join('\n'):'(rien de nouveau pour l\'instant)';d.appendChild(l2);
+  if(!c.notes.length){const l2=document.createElement('div');l2.style.cssText='font-size:13px;line-height:1.5;padding:0 0 10px';l2.textContent='(rien de nouveau pour l\'instant)';d.appendChild(l2);}
+  c.notes.forEach((n,i)=>{const r=document.createElement('div');r.style.cssText='font-size:13px;line-height:1.5;padding:0 0 4px;user-select:text';const b=document.createElement('button');b.textContent='✕';b.title='Retirer';b.style.cssText='font-size:11px;padding:0 5px;margin-right:6px';b.onclick=()=>{S.chars[k].notes.splice(i,1);save();showPerso();};r.appendChild(b);r.appendChild(editBtn(()=>editRow(r,n.t,v=>{n.t=v.slice(0,240);})));r.appendChild(document.createTextNode(n.d+' : '+n.t));d.appendChild(r);});
+  if(c.notes.length){const sp=document.createElement('div');sp.style.height='6px';d.appendChild(sp);}
   dlgc.appendChild(d);});});
  if(!$('dlg').open)$('dlg').showModal();
 }
@@ -987,8 +981,8 @@ function showStory(){
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function savoirText(){
  return promptFacts().map(f=>{const y=CAST.filter(c=>S.facts[f.id][c]==='y'),p=CAST.filter(c=>S.facts[f.id][c]==='p');
-  if(OPT.compact)return '- '+f.id+' ('+f.t+') | sait : '+(y.join(', ')||'personne')+(p.length?' | en partie : '+p.join(', '):'');
-  return '- '+f.id+' ('+f.t+') : sait = '+(y.join(', ')||'personne')+(p.length?' ; en partie/soupçonne = '+p.join(', '):'')+' ; ignore = les autres.';}).join('\n');
+  if(OPT.compact)return '- '+f.id+' ('+factFull(f)+') | sait : '+(y.join(', ')||'personne')+(p.length?' | en partie : '+p.join(', '):'');
+  return '- '+f.id+' ('+factFull(f)+') : sait = '+(y.join(', ')||'personne')+(p.length?' ; en partie/soupçonne = '+p.join(', '):'')+' ; ignore = les autres.';}).join('\n');
 }
 
 
@@ -1273,9 +1267,43 @@ function showEquip(){
  {const errs=Object.entries(DRAW_ERR);if(errs.length){const pe=document.createElement('p');pe.className='hint';pe.style.color='var(--bad,#c0504d)';pe.textContent='Dessin du MJ : '+errs.map(([k,v])=>k+' → '+v).join(' · ');c.appendChild(pe);}}
  if(!$('edlg').open)$('edlg').showModal();
 }
-function equipText(){
+function sceneCast(kind,extra){
+ const c=ctxLow(extra),at=S.place,k=(pl().k||''),has=re=>re.test(c),out=['Janna','Bakar'];
+ if(myriaHere()||has(/myria/))out.push('Myria');
+ if(at==='Castel Pélagia'||has(/\bdal\b/))out.push('Dal');
+ if(kind==='army'||at==='Pontrive'||has(/arm[ée]e|soldat|troupe|caserne|pontrive|capitaine|lieutenant/))out.push('Armée');
+ if(at==='Ormesse'||has(/esteban|le roi\b/))out.push('Esteban');
+ if(at==='Ormesse'||has(/catalina|la reine\b/))out.push('Catalina');
+ if(at==='Ormesse'||has(/sofia/))out.push('Sofia');
+ if(at==='Ormesse'||has(/conseil|vaurien|mirelle|corvane|hallier|conseiller/))out.push('Conseil');
+ if((k&&k!=='Aravel'&&k!=='Ishtar')||has(/ennemi|gorn|valpurgis|gutenfort|arabor|gallia|laverne|aur[eè]le|silvan|harkan/))out.push('Ennemis');
+ return out;
+}
+function savoirTextP(kind,extra){
+ const F=promptFacts(),cast=sceneCast(kind,extra),out=[];const seen=new Set();
+ const ids=a=>a.map(f=>f.id).join(', '),L=(c,m)=>F.filter(f=>S.facts[f.id]&&S.facts[f.id][c]===m);
+ cast.forEach(c=>{
+  if(c==='Janna')return;
+  if(c==='Bakar'||c==='Myria'){const p=L(c,'p'),ig=F.filter(f=>!(S.facts[f.id]&&S.facts[f.id][c])),ex=[];
+   out.push('- '+c+' : dans la confidence de Janna, il sait tout'.replace('il',c==='Myria'?'elle':'il')+(p.length||ig.length?', sauf '+(p.length?'en partie seulement : '+ids(p):'')+(p.length&&ig.length?' ; ':'')+(ig.length?'ignore : '+ids(ig):''):'')+'.');return;}
+  const y=L(c,'y'),p=L(c,'p'),inner=(c==='Dal'||c==='Armée');
+  out.push('- '+c+' sait : '+(y.length?(inner?ids(y):y.map(f=>seen.has(f.id)?f.id:(seen.add(f.id),f.id+' ('+factFull(f,c)+')')).join(' ; ')):'aucun secret')+(p.length?' | en partie : '+ids(p):'')+'.');
+ });
+ return out.join('\n')+'\nTout personnage qui n\'est pas listé ici ignore tous ces secrets et ne connaît que la version officielle. N\'évoque jamais un secret devant quelqu\'un qui ne le sait pas.';
+}
+function courSait(...ids){return ['Esteban','Catalina','Sofia','Conseil','Ennemis'].some(c=>ids.some(id=>S.facts[id]&&S.facts[id][c]==='y'));}
+function selonTable(x){
+ if(!courSait('coffre_couronnes')){
+  x=x.replace(/ ?Les six couronnes sont dans le coffre de Janna\./,'').replace(/ ?Elle rapporte six couronnes, une par roi qu'elle a tué \(rangées dans son coffre\)\./,'');
+ }
+ if(!courSait('pouvoirs')){
+  x=x.replace("en voyant Janna revenir avec une puissance divine, son premier réflexe est d'agrandir le royaume. Il ne comprend pas qu'elle n'est pas son arme mais la gardienne d'un équilibre mondial.","en voyant Janna revenir victorieuse à la tête de l'armée, son premier réflexe est d'agrandir le royaume.");
+ }
+ return x;
+}
+function equipText(hide){
  const sl=SLOTS.map(([k,l])=>l+' : '+((S.equip.slots[k]||'').trim()||'rien')).join(' ; ');
- const ob=S.equip.cat.filter(x=>x.type==='objet'),L=v=>ob.filter(i=>(i.loc||'inv')===v).map(i=>i.n).join(' ; ')||'aucun';
+ const ob=S.equip.cat.filter(x=>x.type==='objet'),L=v=>ob.filter(i=>(i.loc||'inv')===v&&!(hide&&/couronne/i.test(i.n)&&!courSait('coffre_couronnes'))).map(i=>i.n).join(' ; ')||'aucun';
  return sl+'\nObjets montrés (en main ou bien visibles) : '+L('montre')+'\nObjets dans son inventaire (sur elle, cachés tant qu\'elle ne les sort pas) : '+L('inv')+'\nObjets laissés au Castel Pélagia (elle ne les a pas sur elle) : '+L('castel');
 }
 
@@ -1298,7 +1326,7 @@ function onEquipClose(){
 }
 // ----- prompt -----
 
-let OPT={compact:true,present:true,rules:true,chk:{},ia:false,autofix:false,off:{}};try{Object.assign(OPT,JSON.parse(localStorage.getItem('geolia-opt')||'{}'));}catch(e){}OPT.chk=OPT.chk||{};OPT.off=OPT.off||{};OPT.noF=OPT.noF||{};OPT.noP=OPT.noP||{};OPT.noS=OPT.noS||{};OPT.noL=OPT.noL||{};const FOFF=id=>!!(OPT.noF&&OPT.noF[id]);
+let OPT={compact:true,bychar:true,present:true,rules:true,chk:{},ia:false,autofix:false,off:{}};try{Object.assign(OPT,JSON.parse(localStorage.getItem('geolia-opt')||'{}'));}catch(e){}OPT.chk=OPT.chk||{};OPT.off=OPT.off||{};OPT.noF=OPT.noF||{};OPT.noP=OPT.noP||{};OPT.noS=OPT.noS||{};OPT.noL=OPT.noL||{};const FOFF=id=>!!(OPT.noF&&OPT.noF[id]);
 let cloud2=null,optTimer=null;
 function saveOpt(){OPT.ts=Date.now();try{localStorage.setItem('geolia-opt',JSON.stringify(OPT));}catch(e){}pushOpt();}
 function pushOpt(){if(!cloud2)return;clearTimeout(optTimer);optTimer=setTimeout(async()=>{try{await cloud2.set({ts:OPT.ts||0,json:JSON.stringify({opt:OPT,dev:DEV,anc:ANCLOCK})});}catch(e){}},1200);}
@@ -1335,18 +1363,27 @@ function rulesText(kind,extra){
   if(!(S.dragon||has(/dragon|vaëlique|vaelique|nid/)))drop.push('20');
   if(!((S.on||[]).length||has(/\[pouvoir\]|pouvoir/)))drop.push('15');
   if(!(kind==='army'||has(/arm[ée]e|soldat|troupe|bakar|caserne|pontrive|déploi|deploi|effectif/)))drop.push('23');
+  const eqNeed=kind==='equip'||(S.eqPend&&S.eqPend.length)||has(/équip|equip|claymore|épée|epee|armure|dague|ceinture|inventaire|objet|dégain|rengain|tenue|cape\b|manteau|gants|bottes|capuche|couronne|bijou|casque/)||Object.values((S.equip&&S.equip.slots)||{}).some(v=>/claymore/i.test(v))||((S.equip&&S.equip.cat)||[]).some(i=>i.type==='objet'&&(i.loc||'inv')==='montre');
+  if(!eqNeed)drop.push('8b');
+  if(!(S.on||[]).length)drop.push('22');
+  if(!String(extra||'').includes('*'))drop.push('24');
  }
  Object.keys(OPT.off||{}).forEach(k=>{if(OPT.off[k])drop.push(k);});
  FEAT.forEach(f=>{if(FOFF(f.id))drop.push(...f.rules);});
  if(!drop.length)return r;
  return r.split('\n').filter(l=>{const id=ruleId(l);return !(id&&drop.includes(id));}).join('\n');
 }
+const JANNA_PUB="Femme de 23 ans à l'allure de guerrière : cheveux noirs longs, yeux gris, œil droit blanc laiteux barré d'une cicatrice, port altier, voix posée et grave. Distante avec la cour, chaleureuse avec les siens. Elle n'aime pas être touchée : seul Bakar s'en approche, et les soldats le savent. Princesse aînée d'Aravel, commandante de l'armée, héroïne qui a vaincu les six rois. Tout ce qui la concerne en plus passe par la table « Qui sait quoi ».";
+const BAKAR_RES="Titres : le Vieux Lion, le Veilleur de la Glace, le Père de Cœur, commandant de la garde. 67 ans, ancien bras droit du Roi, commandant en second de l'armée sous les ordres de Janna. Vétéran bourru, droit et sans peur, humour de vieux soldat ; seul à parler franchement au Roi ; la sécurité et le repos de Janna comptent pour lui plus que toute gloire.";
 function charSheets(kind,extra){
  const entries=Object.entries(PERS).filter(([k])=>!OPT.noP[k]);
  if(!OPT.present||kind==='ask')return entries.map(([k,v])=>'### '+k+'\n'+v).join('\n\n');
  const c=ctxLow(extra),at=S.place;
- const full={Janna:1,Bakar:1,Myria:myriaHere(),Dal:at==='Castel Pélagia',Esteban:at==='Ormesse',Catalina:at==='Ormesse',Sofia:at==='Ormesse'};
+ const bakNeed=!OPT.bychar||kind==='army'||at==='Castel Pélagia'||at==='Pontrive'||c.includes('bakar')||/arm[ée]e|soldat|troupe|caserne|déploi|deploi/.test(c);
+ const full={Janna:1,Bakar:bakNeed,Myria:myriaHere(),Dal:at==='Castel Pélagia',Esteban:at==='Ormesse',Catalina:at==='Ormesse',Sofia:at==='Ormesse'};
  return entries.map(([k,v])=>{
+  if(OPT.bychar&&k==='Janna')return '### Janna (ce que les autres perçoivent d\'elle)\n'+JANNA_PUB;
+  if(OPT.bychar&&k==='Bakar'&&!bakNeed)return '### Bakar (résumé : il est à côté de Janna mais n\'est pas au centre de la scène)\n'+BAKAR_RES;
   if(full[k]||c.includes(k.toLowerCase()))return '### '+k+'\n'+v;
   let h=v.slice(0,340);const q=h.lastIndexOf('. ');if(q>120)h=h.slice(0,q+1);
   return '### '+k+' (absent de la scène : résumé seulement)\n'+h;
@@ -1360,7 +1397,7 @@ function histText(){
 }
 function buildPrompt(kind,extra){
  const p=pl();
- const ctx='LIEU ACTUEL : '+S.place+' ('+p.sub+(p.k?', '+p.k:'')+')\nFiche du lieu : '+p.text+'\nDATE ET HEURE : '+fmtDate(S.t)+' ('+tod(S.t)+'), météo : '+weather(S.t)+annexText()+(FOFF('equip')?'':'\nÉQUIPEMENT DE JANNA (visible de tous ceux qui la voient ; son œil droit blanc est toujours visible) :\n'+equipText())+((FOFF('equip')||kind==='ask'||!(S.eqPend&&S.eqPend.length))?'':'\nCHANGEMENT D\'ÉQUIPEMENT À INTÉGRER (fait par Janna juste avant ce message, pas encore raconté) : '+S.eqPend.join(' ; ')+'. Montre-le en une courte phrase neutre (la claymore apparaît dans sa main par magie d\'équipement ou disparaît, sans dégainer ni rengainer) puis la réaction naturelle de ceux qui le remarquent, en respectant leur savoir ; n\'ajoute aucun acte ni parole à la place de Janna.')+(vaelCtx(kind,extra)&&S.lex&&S.lex.length?'\nLEXIQUE VAËLIQUE (mots déjà inventés, à réutiliser tels quels ; seuls Janna, Dal, Myria et les dragons le parlent) : '+S.lex.slice(-150).map(x=>x.v+' = '+x.f).join(' ; '):'')+'\nCHEVAL de Janna : '+(((S.fat||0)>=HMAX)?'épuisé':((S.fat||0)>=HMAX*0.6)?'fatigué':'frais')+(FOFF('pow')?'':'\nFORME DE JANNA : '+(S.dragon?'dragon alpha colossal (Corps de dragon actif)':'humaine')+'\nPOUVOIRS ACTIFS EN CE MOMENT : '+((S.on||[]).join(', ')||'aucun'))+(FOFF('myria')?'':'\nMYRIA : '+(myriaHere()?'présente ici avec Janna'+(S.myriaAt===S.place&&S.place!=='Castel Pélagia'?' (apparue par le pouvoir des ombres)':''):'pas ici ; elle est au Castel Pélagia avec Dal, hors de la scène sauf si Janna l\'appelle'))+(FOFF('att')?'':'\nATTITUDE DES GENS DE CE LIEU ENVERS JANNA : peur '+moodOf(S.place)[0]+'/5 ('+MLAB[moodOf(S.place)[0]]+'), hostilité '+moodOf(S.place)[1]+'/5 ('+MLAB[moodOf(S.place)[1]]+')')+'\nFRONTIÈRE D\'ARABOR : '+(S.pass?'Janna a déjà réussi à entrer, le passage lui est acquis.':'FERMÉE à Janna (elle n\'est pas encore entrée en Arabor).')+(FOFF('dests')?'':'\nDestinations possibles depuis ici (distances) :\n'+destText());
+ const ctx='LIEU ACTUEL : '+S.place+' ('+p.sub+(p.k?', '+p.k:'')+')\nFiche du lieu : '+p.text+'\nDATE ET HEURE : '+fmtDate(S.t)+' ('+tod(S.t)+'), météo : '+weather(S.t)+annexText()+(FOFF('equip')?'':'\nÉQUIPEMENT DE JANNA (visible de tous ceux qui la voient ; son œil droit blanc est toujours visible) :\n'+equipText(kind!=='ask'))+((FOFF('equip')||kind==='ask'||!(S.eqPend&&S.eqPend.length))?'':'\nCHANGEMENT D\'ÉQUIPEMENT À INTÉGRER (fait par Janna juste avant ce message, pas encore raconté) : '+S.eqPend.join(' ; ')+'. Montre-le en une courte phrase neutre (la claymore apparaît dans sa main par magie d\'équipement ou disparaît, sans dégainer ni rengainer) puis la réaction naturelle de ceux qui le remarquent, en respectant leur savoir ; n\'ajoute aucun acte ni parole à la place de Janna.')+(vaelCtx(kind,extra)&&S.lex&&S.lex.length?'\nLEXIQUE VAËLIQUE (mots déjà inventés, à réutiliser tels quels ; seuls Janna, Dal, Myria et les dragons le parlent) : '+S.lex.slice(-150).map(x=>x.v+' = '+x.f).join(' ; '):'')+'\nCHEVAL de Janna : '+(((S.fat||0)>=HMAX)?'épuisé':((S.fat||0)>=HMAX*0.6)?'fatigué':'frais')+(FOFF('pow')?'':'\nFORME DE JANNA : '+(S.dragon?'dragon alpha colossal (Corps de dragon actif)':'humaine')+'\nPOUVOIRS ACTIFS EN CE MOMENT : '+((S.on||[]).join(', ')||'aucun'))+(FOFF('myria')?'':'\nMYRIA : '+(myriaHere()?'présente ici avec Janna'+(S.myriaAt===S.place&&S.place!=='Castel Pélagia'?' (apparue par le pouvoir des ombres)':''):'pas ici ; elle est au Castel Pélagia avec Dal, hors de la scène sauf si Janna l\'appelle'))+(FOFF('att')?'':'\nATTITUDE DES GENS DE CE LIEU ENVERS JANNA : peur '+moodOf(S.place)[0]+'/5 ('+MLAB[moodOf(S.place)[0]]+'), hostilité '+moodOf(S.place)[1]+'/5 ('+MLAB[moodOf(S.place)[1]]+')')+'\nFRONTIÈRE D\'ARABOR : '+(S.pass?'Janna a déjà réussi à entrer, le passage lui est acquis.':'FERMÉE à Janna (elle n\'est pas encore entrée en Arabor).')+(FOFF('dests')?'':'\nDestinations possibles depuis ici (distances) :\n'+destText());
  let task='';
  if(kind==='open')task='SCÈNE D\'OUVERTURE : Janna arrive sur le parvis du palais d\'Ormesse, à la tête d\'une partie de son armée (le gros est à Pontrive), Bakar à ses côtés. Esteban, Catalina, Sofia et le conseil l\'attendent. Décris l\'arrivée et fais parler quelqu\'un à Janna, sans parler à sa place.';
  else if(kind==='arrive')task='ARRIVÉE : '+extra+' Décris l\'arrivée à '+S.place+' et fais adresser la parole à Janna par un personnage du lieu.';
@@ -1371,7 +1408,7 @@ function buildPrompt(kind,extra){
  else if(kind==='wait')task='LE TEMPS PASSE : '+extra+' Décris brièvement ce qui change autour de Janna, puis redonne-lui la main.';
  else if(kind==='ask')task='QUESTION HORS JEU DU DÉVELOPPEUR (elle ne fait pas partie de l\'histoire et ne change rien à la partie) : '+extra+'\nRéponds directement, honnêtement et clairement, en t\'appuyant sur tout ce que tu sais (monde, secrets, règles, fiches, mémoire, journal). Si la réponse n\'est écrite nulle part, dis-le. Aucun récit, aucune ligne @@.';
  else task='MESSAGE DU JOUEUR (Janna) : '+extra;
- return rulesText(kind,extra)+'\n\n=== MONDE ===\n'+loreText()+'\n\n=== QUI SAIT QUOI (état actuel, fait foi'+(OPT.compact?' ; format : id (secret) | sait : … | en partie : … ; tous les autres ignorent':'')+') ===\n'+savoirText()+'\n\n=== FICHES DES PERSONNAGES PRINCIPAUX ===\n'+charSheets(kind,extra)+(FOFF('known')?'':'\n\n=== PERSONNAGES CONNUS (fiches du jeu ; statut et faits appris) ===\n'+charsText())+(FOFF('army')?'':'\n\n=== ARMÉE ===\n'+armyText())+'\n\n=== SITUATION ===\n'+ctx+'\n\n=== MÉMOIRE DE L\'HISTOIRE JUSQU\'ICI (résumé) ===\n'+(S.memo||'(début de partie)')+'\n\n=== JOURNAL ===\n'+S.journal.slice(-12).join('\n')+'\n\n=== HISTORIQUE RÉCENT ===\n'+histText()+'\n\n=== À FAIRE MAINTENANT ===\n'+task+(kind==='ask'?'\nRappel : réponse directe hors récit, sans ligne @@.':'\nRappel : récit puis dernière ligne @@{...}.');
+ return rulesText(kind,extra)+'\n\n=== MONDE ===\n'+selonTable(loreText(kind,extra))+'\n\n=== QUI SAIT QUOI (état actuel, fait foi'+((OPT.bychar&&kind!=='ask')?' ; seuls les personnages de la scène sont listés':(OPT.compact?' ; format : id (secret) | sait : … | en partie : … ; tous les autres ignorent':''))+') ===\n'+((OPT.bychar&&kind!=='ask')?savoirTextP(kind,extra):savoirText())+'\n\n=== FICHES DES PERSONNAGES PRINCIPAUX ===\n'+selonTable(charSheets(kind,extra))+(FOFF('known')?'':'\n\n=== PERSONNAGES CONNUS (fiches du jeu ; statut et faits appris) ===\n'+charsText())+(FOFF('army')?'':'\n\n=== ARMÉE ===\n'+armyText())+'\n\n=== SITUATION ===\n'+ctx+'\n\n=== MÉMOIRE DE L\'HISTOIRE JUSQU\'ICI (résumé) ===\n'+(S.memo||'(début de partie)')+'\n\n=== JOURNAL ===\n'+S.journal.slice(-12).join('\n')+'\n\n=== HISTORIQUE RÉCENT ===\n'+histText()+'\n\n=== À FAIRE MAINTENANT ===\n'+task+(kind==='ask'?'\nRappel : réponse directe hors récit, sans ligne @@.':'\nRappel : récit de '+lenWords()[0]+' à '+lenWords()[1]+' mots, puis dernière ligne @@{...}.');
 }
 function jsonAt(str){const st=str.indexOf('{');if(st<0)return null;let d=0,inS=false,esc=false;for(let k=st;k<str.length;k++){const c=str[k];if(inS){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inS=false;continue;}if(c==='"')inS=true;else if(c==='{')d++;else if(c==='}'){d--;if(d===0){try{return JSON.parse(str.slice(st,k+1));}catch(e){return null;}}}}return null;}
 function parseOut(raw){
@@ -1510,9 +1547,9 @@ const CHECKS=[
 ];
 async function aiReview(sm,text){
  const wr=new Set(NRM(text).match(/[a-z]{5,}/g)||[]);
- const trig=allFacts().filter(f=>{const ws=[...new Set(NRM(f.t).match(/[a-z]{5,}/g)||[])];return ws.filter(w=>wr.has(w)).length>=2;});
+ const trig=allFacts().filter(f=>{const ws=[...new Set(NRM(factFull(f)).match(/[a-z]{5,}/g)||[])];return ws.filter(w=>wr.has(w)).length>=2;});
  if(!trig.length)return null;
- const tab=trig.map(f=>{const y=CAST.filter(c=>S.facts[f.id][c]==='y'),p=CAST.filter(c=>S.facts[f.id][c]==='p');return '- '+f.t+' | sait : '+(y.join(', ')||'personne')+(p.length?' | en partie : '+p.join(', '):'')+' | tous les autres ignorent';}).join('\n');
+ const tab=trig.map(f=>{const y=CAST.filter(c=>S.facts[f.id][c]==='y'),p=CAST.filter(c=>S.facts[f.id][c]==='p');return '- '+factFull(f)+' | sait : '+(y.join(', ')||'personne')+(p.length?' | en partie : '+p.join(', '):'')+' | tous les autres ignorent';}).join('\n');
  const pr='Tu relis la réponse d\'un maître du jeu dans un jeu de rôle (le joueur est Janna ; le MJ joue tous les autres personnages).\n\nSECRETS CONCERNÉS ET QUI LES SAIT :\n'+tab+'\n\nRÉPONSE DU MJ :\n'+text+'\n\nQUESTION : dans cette réponse, un personnage laisse-t-il échapper, directement ou par allusion claire, un secret qu\'il ignore d\'après la liste (ou parle-t-il d\'un fait qu\'il ne peut pas connaître) ? Les personnages marqués « sait » peuvent en parler ; « en partie » : seulement des soupçons. Réponds uniquement par OK, ou par « PROBLÈME : » suivi d\'une phrase qui nomme le personnage et le secret.';
  const res=await sm(pr,{cache:false,modelTier:'default'});
  const t=String((res&&res.text)||'').trim();
@@ -1597,7 +1634,11 @@ const LORECH=[
 const LC={};LORECH.forEach(x=>LC[x.n]=x);
 const defSt=k=>(LC[k]&&LC[k].st)||'vivant';
 const nrm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-function canonChar(n){n=String(n||'').trim().slice(0,40);if(!n)return '';const k=[...Object.keys(PERS),...Object.keys(LC)].find(x=>nrm(x)===nrm(n));if(k)return k;const al=LORECH.find(x=>(x.a||[]).some(y=>nrm(y)===nrm(n)));if(al)return al.n;const e=Object.keys(S.chars).find(x=>nrm(x)===nrm(n));return e||n.charAt(0).toUpperCase()+n.slice(1);}
+const isDel=k=>(S.cDel||[]).some(x=>nrm(x)===nrm(k));
+function fixChars(){S.cAlias=S.cAlias||{};S.cDel=S.cDel||[];Object.entries(S.cAlias).forEach(([a,b])=>{if(a===b||!S.chars[a])return;const o=S.chars[a];delete S.chars[a];const c=S.chars[b]=S.chars[b]||{st:o.st,notes:[]};o.notes.forEach(n=>{if(!c.notes.some(x=>nrm(x.t)===nrm(n.t)))c.notes.push(n);});if(o.place)c.place=o.place;});S.cDel.forEach(k=>{delete S.chars[k];});}
+function renameChar(k,nw){nw=String(nw||'').trim().replace(/\s+/g,' ').slice(0,40);if(!nw||nw===k)return;const pk=[...Object.keys(PERS),...Object.keys(LC)].find(x=>nrm(x)===nrm(nw));if(pk)nw=pk;S.cAlias=S.cAlias||{};Object.keys(S.cAlias).forEach(a=>{if(S.cAlias[a]===k)S.cAlias[a]=nw;});delete S.cAlias[nw];S.cAlias[k]=nw;S.cDel=(S.cDel||[]).filter(x=>nrm(x)!==nrm(nw));if(S.hum&&S.hum[k]){S.hum[nw]=S.hum[nw]||S.hum[k];delete S.hum[k];}fixChars();save();}
+function deleteChar(k){S.cDel=S.cDel||[];if(!isDel(k))S.cDel.push(k);delete S.chars[k];if(S.hum)delete S.hum[k];save();}
+function canonChar(n){n=String(n||'').trim().slice(0,40);if(!n)return '';{const al=Object.keys(S.cAlias||{}).find(x=>nrm(x)===nrm(n));if(al)return S.cAlias[al];}const k=[...Object.keys(PERS),...Object.keys(LC)].find(x=>nrm(x)===nrm(n));if(k)return k;const al=LORECH.find(x=>(x.a||[]).some(y=>nrm(y)===nrm(n)));if(al)return al.n;const e=Object.keys(S.chars).find(x=>nrm(x)===nrm(n));return e||n.charAt(0).toUpperCase()+n.slice(1);}
 function applyPertes(p){
  if(!p||typeof p!=='object')return;const a=S.army||(S.army=defArmy());const lost=[];
  CORPS.forEach(([k,lab])=>{const n=Math.max(0,Math.min(a.tot[k],Math.round(Number(p[k])||0)));if(!n)return;a.tot[k]-=n;lost.push(n+' '+lab.toLowerCase());
@@ -1606,7 +1647,7 @@ function applyPertes(p){
 }
 function applyPersos(arr){
  if(!Array.isArray(arr))return;
- arr.forEach(p=>{if(!p||typeof p!=='object')return;const k=canonChar(p.nom);if(!k)return;
+ arr.forEach(p=>{if(!p||typeof p!=='object')return;const k=canonChar(p.nom);if(!k||isDel(k))return;
   const isNew=!S.chars[k]&&!PERS[k]&&!LC[k];S.chars[k]=S.chars[k]||{st:defSt(k),notes:[]};const c=S.chars[k];c.place=S.place;
   const was=c.st;const st=nrm(p.statut);if(/^dec/.test(st))c.st='décédé';else if(/^viv/.test(st))c.st='vivant';
   const ft=String(p.fait||'').trim().slice(0,240);if(ft&&!c.notes.some(n=>nrm(n.t)===nrm(ft))){c.notes.push({d:fmtDate(S.t),t:ft});if(c.notes.length>30)c.notes.shift();}
@@ -2037,6 +2078,7 @@ function showOpt(){
   w0.appendChild(out);w0.appendChild(sl);w0.appendChild(est);const hh=mk('div','Modifie la règle 8 (« N à M mots par réponse »). Le MJ suit à peu près, il ne compte pas. Les mots qu\'il écrit comptent dans ton forfait.','margin-top:4px');hh.className='hint';w0.appendChild(hh);dlgc.appendChild(w0);show();}
  sec('1. Alléger le message envoyé au MJ');
  [['compact','Matrice des secrets compacte','Une ligne par secret : id, texte, qui sait, qui sait en partie. Les autres ignorent, sans le répéter.'],
+  ['bychar','Matrice des secrets par personnage présent','Au lieu d\'une ligne par secret : une ligne par personnage de la scène (Bakar et Myria : seulement ce qu\'ils ne savent pas ; Dal et l\'armée : les identifiants ; la cour et les ennemis : le texte). Un secret que personne de la scène ne connaît n\'est plus écrit. Remplace la matrice compacte.'],
   ['present','Fiches complètes des seuls présents','Janna et Bakar toujours ; Myria si elle est là ; Dal au Castel ; Esteban, Catalina et Sofia à Ormesse ; ou tout personnage cité dans les derniers messages. Les autres : un résumé.'],
   ['rules','Règles envoyées à la demande','Les règles Arabor, Myria et Dal, dragons, pouvoirs et armée ne sont envoyées que si la scène ou le message les concerne. Les questions au MJ reçoivent tout.']].forEach(([k,t,d])=>box(()=>OPT[k],v=>{OPT[k]=v;},t,d));
  sec('2. Contrôles par le code après chaque réponse (gratuits, instantanés)');
